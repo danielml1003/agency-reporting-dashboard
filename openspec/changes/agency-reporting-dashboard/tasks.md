@@ -6,8 +6,8 @@ Work on a feature branch cut from `staging`, and land each group through a pull 
 
 ## 1. Project skeleton
 
-- [ ] 1.1 Scaffold a Next.js app with TypeScript, the App Router, Tailwind and ESLint in the repo root, using npm and a current Next.js release (not affected by CVE-2025-29927); verify `npm run build` succeeds and `npm run dev` serves the start page
-- [ ] 1.2 Initialise shadcn/ui and add card, badge, table, button, input, label and toggle-group; verify the components exist under `components/ui` and the build still passes
+- [ ] 1.1 Scaffold a Next.js app with TypeScript, the App Router, Tailwind, ESLint and a `src/` directory in the repo root, laid out by the layer table in `CLAUDE.md`, using npm and a current Next.js release (not affected by CVE-2025-29927); verify `npm run build` succeeds and `npm run dev` serves the start page
+- [ ] 1.2 Initialise shadcn/ui and add card, badge, table, button, input, label and toggle-group; verify the components exist under `src/components/ui` and the build still passes
 - [ ] 1.3 Add Vitest and Playwright with npm scripts `typecheck`, `lint`, `test` and `test:e2e`, each with one placeholder test; verify all four scripts pass locally
 - [ ] 1.4 Copy `weekly-and-daily-reports.xlsx` into `data/` and add `.env.example` listing `DATABASE_URL`, `SESSION_SECRET` and the four account passwords; verify the copy's SHA-256 equals the original's and `git status` does not list any `.env` file
 
