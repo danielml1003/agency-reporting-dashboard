@@ -1,11 +1,17 @@
 import { expect, test, type Page, type Response } from "@playwright/test";
 import { signInAs } from "./accounts";
+import { expectNoMention } from "./no-mention";
 
-// Collects the text of every response the page receives from now on.
-function recordResponses(page: Page): () => Promise<string[]> {
+type RecordedResponse = { url: string; body: string };
+
+// Collects every response the page receives from now on.
+function recordResponses(page: Page): () => Promise<RecordedResponse[]> {
   const responses: Response[] = [];
   page.on("response", (response) => responses.push(response));
-  return () => Promise.all(responses.map((response) => response.text().catch(() => "")));
+  return () =>
+    Promise.all(
+      responses.map(async (response) => ({ url: response.url(), body: await response.text().catch(() => "") })),
+    );
 }
 
 test("two brands in a row on one browser: Peak sees only Peak's report", async ({ page }) => {
@@ -18,7 +24,7 @@ test("two brands in a row on one browser: Peak sees only Peak's report", async (
   await signInAs(page, "peak");
   await expect(page.getByRole("heading", { name: "Peak & Pine Coffee" })).toBeVisible();
   await page.reload();
-  await expect(page.locator("body")).not.toContainText("Nordwell");
+  expectNoMention(await page.locator("body").innerText(), "Nordwell", "Peak's page after a reload");
 
   // The browser's Back button must not bring Nordwell's page back either:
   // walk back through the whole history, past Nordwell's own report.
@@ -28,12 +34,15 @@ test("two brands in a row on one browser: Peak sees only Peak's report", async (
   for (let step = 1; step < historyLength; step += 1) {
     await page.goBack();
     await page.waitForLoadState("networkidle");
-    visited.push(new URL(page.url()).pathname);
-    await expect(page.locator("body")).not.toContainText("Nordwell");
+    const path = new URL(page.url()).pathname;
+    visited.push(path);
+    expectNoMention(await page.locator("body").innerText(), "Nordwell", `${path} after going back`);
   }
   expect(visited).toContain("/brand/nordwell");
 
-  const bodies = await responsesSinceSignOut();
-  expect(bodies.length).toBeGreaterThan(0);
-  expect(bodies.filter((body) => body.includes("Nordwell"))).toEqual([]);
+  const responses = await responsesSinceSignOut();
+  expect(responses.length).toBeGreaterThan(0);
+  for (const { url, body } of responses) {
+    expectNoMention(body, "Nordwell", `the response from ${url}`);
+  }
 });
