@@ -32,7 +32,7 @@ Work on one feature branch per group, cut from `staging`. Commit after each task
 - [x] 3.7 Add a check that fails any pull request into `main` whose source branch is not `staging`; verify a pull request from a feature branch into `main` fails it
 - [x] 3.8 **(needs you)** Add the check job (both branches) as a required status check to the existing "Protect main and staging" ruleset, and the source-branch check (`main` only) to a second ruleset that targets `main` alone, since a ruleset applies its rules to every branch it targets; verify `gh api repos/danielml1003/agency-reporting-dashboard/rules/branches/main` lists both checks as required. (Already in place since 4 Dec: `staging` is the default branch, and the ruleset requires a pull request, allows merge commits only, and blocks force-pushes and deletion on both branches, for admins too.)
 - [x] 3.9 Verify that a failing test blocks deploys: open a pull request into `staging` with one deliberately failing test, confirm it cannot merge and no deploy job ran, then close it
-- [ ] 3.10 Write the README's setup section (environment variables, local run, migrate and seed, the feature → `staging` → `main` flow, and how to roll back by promoting the previous deployment); verify the documented local commands run as written on a clean clone
+- [x] 3.10 Write the README's setup section (environment variables, local run, migrate and seed, the feature → `staging` → `main` flow, and how to roll back by promoting the previous deployment); verify the documented local commands run as written on a clean clone
 
 ## 4. Workbook load and cleaning
 
