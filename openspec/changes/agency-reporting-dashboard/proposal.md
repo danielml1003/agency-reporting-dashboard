@@ -35,6 +35,7 @@ The data runs through Wednesday 2 December 2026, and "today" is Thursday 3 Decem
 - Sign-in with four accounts: one admin, and one per brand. A brand account can open only its own brand's page.
 - The cleaned data and the accounts are stored in a hosted Postgres database. A seed script fills it from the workbook.
 - Deploys go through a pipeline. Tests must pass before anything reaches the live link: data checks, metric and alert values, brand isolation, and end-to-end tests.
+- Changes reach production through a staging environment: feature branch, then `staging`, then `main`. `main` only takes merges from `staging`.
 
 ### Deferred (not in this change)
 
@@ -62,7 +63,7 @@ None. The project has no existing specs.
 ## Impact
 
 - **New web app:** Next.js (TypeScript) on Vercel, Postgres on Neon (through the Vercel Marketplace), Drizzle, Tailwind, shadcn/ui and Recharts. No existing code is affected.
-- **New infrastructure:** a GitHub repository, a GitHub Actions pipeline (Vitest, Playwright, a throwaway Postgres container), a Neon project with a branch per preview, and a Vercel project. Secrets are kept in GitHub and Vercel: database URLs, the session signing secret, the account passwords and the Vercel token.
+- **New infrastructure:** a GitHub repository with protected `main` and `staging` branches, a GitHub Actions pipeline (Vitest, Playwright, a throwaway Postgres container), a Neon project with a persistent staging branch and a branch per preview, and a Vercel project with a fixed staging link. Secrets are kept in GitHub and Vercel: database URLs, the session signing secret, the account passwords, the Vercel token and the Neon API key.
 - **Input:** `weekly-and-daily-reports.xlsx` (9 tabs), kept in the repo as the seed source. It is never modified.
 - **Reviewer access:** a live link with a login page. The admin and brand credentials go in the submission write-up.
 - The submission video and one-page write-up draw on the data-issues log and the design decisions.
