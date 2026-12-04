@@ -26,13 +26,34 @@ Ground rules for this repository: a reporting dashboard for a marketing agency, 
 
 ## Workflow
 
-- Build through `/opsx:apply`, one task at a time. Tick a task's checkbox only when its stated verification passes.
+- Build through `/opsx:apply`, one task at a time.
 - Keep each change to its task. No drive-by refactors; note them as follow-ups instead.
-- Git (design Decision 15):
-  - Cut a feature branch from `staging`, then open a pull request into `staging`.
-  - Release with a pull request from `staging` to `main`.
-  - Merge commits only.
-  - `main` and `staging` never take direct pushes.
+
+### One task, one commit
+
+The user has given standing permission to commit after each task without asking. For every task, in this order:
+
+1. Build it, together with the tests it owes.
+2. Run its stated verification, plus typecheck, lint and the unit tests.
+3. Review the task's diff for bugs: run the `code-review` skill at medium effort on the uncommitted changes, and read the diff against the task's spec scenarios. Fix what you find, then repeat step 2.
+4. Tick the task's checkbox in `tasks.md`.
+5. Commit the code, its tests and the tick together, as `Task 4.3: <what it does>`. The commit body says what was checked.
+
+- Never put two tasks in one commit, and never split one task across commits.
+- A bug found later in a finished task gets its own commit: `Fix task 4.3: <the bug>`.
+
+### Review stops
+
+- Use one feature branch per task group, cut from `staging`, for example `feature/1-project-skeleton`.
+- At the end of each group, push the branch, open its pull request into `staging`, and stop. Start the next group only after the user has reviewed this one. This overrides `/opsx:apply`'s default of continuing until all tasks are done.
+- Stop earlier if a review finds something that needs the user's decision.
+- Merge a pull request, or release `staging` to `main`, only when the user says so.
+
+### Git (design Decision 15)
+
+- Releases go from `staging` to `main` through a pull request.
+- Merge commits only.
+- `main` and `staging` never take direct pushes.
 
 ## Architecture (design Decision 14)
 
@@ -65,13 +86,31 @@ Each layer imports only from the layers listed in its row:
 - **Interface segregation:** functions and components take the narrowest type they need, such as a brand card rather than the whole brand row.
 - **Dependency inversion:** `domain` depends on plain types. `server/db` and `ingest` adapt to those types, not the other way round.
 
-### Size and shape
+### Size limits
 
-- Functions: aim for under 20 lines, and split anything over 40. One level of abstraction per function.
-- At most 3 parameters. Beyond that, pass one named options object.
-- At most 2 levels of nesting. Prefer early returns to `else` chains, and never nest ternaries.
-- Files: aim for under 200 lines. Split by responsibility, not by line count alone.
-- One component per file. Components render; they receive computed values and never compute business figures.
+| Unit | Aim | Hard limit |
+|---|---|---|
+| Function | 20 lines | 40 lines |
+| Component, including its JSX | 80 lines | 120 lines |
+| File | 200 lines | 300 lines |
+| Function parameters | – | 3; beyond that, pass one named options object |
+| Component props | – | 5; beyond that, pass one typed view object |
+| Nesting of `if`, loops and `switch` | – | 2 levels |
+| JSX depth | – | 4 levels; deeper markup goes into a subcomponent |
+
+- Blank lines and comments don't count.
+- Over the aim: look for a split. Over the hard limit: never commit it.
+- Lint enforces every hard limit except props (task 1.4), so CI fails code that goes over. Review checks props.
+- Exemptions:
+  - Test files skip the function and file limits, because a `describe` block holds many tests. Each test still covers one scenario.
+  - The shadcn/ui copies in `src/components/ui/` and generated migrations skip all size limits.
+
+### Shape
+
+- One level of abstraction per function. Prefer early returns to `else` chains, and never nest ternaries.
+- One component per file. Components render: they receive computed values and never compute business figures.
+- A component's handlers and hooks count toward its lines. Move any logic longer than a few lines into a named function.
+- Split by responsibility, not by line count alone.
 
 ### Naming
 
