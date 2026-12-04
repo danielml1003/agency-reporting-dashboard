@@ -1,0 +1,8 @@
+# Keep LF line endings in the repo so Windows and the Linux CI see the same files
+* text=auto eol=lf
+
+# Binary files
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.jpg binary
