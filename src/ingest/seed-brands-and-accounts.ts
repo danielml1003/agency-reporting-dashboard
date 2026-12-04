@@ -6,7 +6,8 @@ import { ACCOUNTS, type AccountPasswords } from "./accounts";
 import { readBrandsTab, type BrandRecord } from "./brands-tab";
 import type { Workbook } from "./workbook";
 
-type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
+export type Transaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
+export type BrandIds = ReadonlyMap<string, number>;
 
 // Decision 13, first seed step: brands from the Brands tab, then the four
 // accounts, in one transaction. Upserts keep a second run from adding rows.
@@ -21,7 +22,7 @@ export async function seedBrandsAndAccounts(
   });
 }
 
-async function upsertBrands(transaction: Transaction, records: BrandRecord[]): Promise<Map<string, number>> {
+export async function upsertBrands(transaction: Transaction, records: BrandRecord[]): Promise<BrandIds> {
   const rows = await transaction
     .insert(brands)
     .values(records)
@@ -40,9 +41,9 @@ async function upsertBrands(transaction: Transaction, records: BrandRecord[]): P
   return new Map(rows.map((row) => [row.slug, row.id]));
 }
 
-async function upsertAccounts(
+export async function upsertAccounts(
   transaction: Transaction,
-  { brandIds, passwords }: { brandIds: Map<string, number>; passwords: AccountPasswords },
+  { brandIds, passwords }: { brandIds: BrandIds; passwords: AccountPasswords },
 ): Promise<void> {
   for (const account of ACCOUNTS) {
     const brandId = account.role === "brand" ? requireBrandId(brandIds, account.brandSlug) : null;
@@ -55,7 +56,7 @@ async function upsertAccounts(
   }
 }
 
-function requireBrandId(brandIds: Map<string, number>, slug: string): number {
+export function requireBrandId(brandIds: BrandIds, slug: string): number {
   const brandId = brandIds.get(slug);
   if (brandId === undefined) {
     throw new Error(`No brand with slug "${slug}" was seeded.`);
