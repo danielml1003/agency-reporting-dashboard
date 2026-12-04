@@ -5,7 +5,7 @@ import { requireWorksheet, type Workbook, type Worksheet } from "./workbook";
 
 export type BrandRecord = Omit<typeof brands.$inferInsert, "id">;
 
-const BRANDS_TAB = "Brands";
+export const BRANDS_TAB = "Brands";
 const HEADER_ROW = 2;
 const CENTS_PER_DOLLAR = 100;
 const COLUMN_HEADERS = {
