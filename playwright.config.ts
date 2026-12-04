@@ -1,4 +1,9 @@
+import { loadEnvConfig } from "@next/env";
 import { defineConfig, devices } from "@playwright/test";
+
+// The tests sign in with the seeded passwords: from .env.local locally, set
+// directly in CI.
+loadEnvConfig(process.cwd());
 
 // Its own port, so a stray dev server on 3000 is never tested by mistake.
 const PORT = 3100;
