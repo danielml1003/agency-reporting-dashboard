@@ -112,7 +112,7 @@ Each layer imports only from the layers listed in its row:
 
 - One level of abstraction per function. Prefer early returns to `else` chains, and never nest ternaries.
 - One component per file. Components render: they receive computed values and never compute business figures.
-- A component's handlers and hooks count toward its lines. Move any logic longer than a few lines into a named function.
+- A component's handlers and hooks count toward its lines. Move any logic longer than a few lines into a named function in a `.ts` file. Lint gives every function in a `.tsx` file the 120-line component limit, so helpers there would escape the 40-line limit.
 - Split by responsibility, not by line count alone.
 
 ### Naming
