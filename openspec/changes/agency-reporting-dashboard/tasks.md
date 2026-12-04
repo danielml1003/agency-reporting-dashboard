@@ -1,6 +1,8 @@
 # Tasks
 
-Tasks marked **(needs you)** need an account action, a choice of secret, or a sign-in that only the user can do.
+Tasks marked **(needs you)** need an account action, a repository setting, a choice of secret, or a sign-in that the user must do or approve.
+
+Work on a feature branch cut from `staging`, and land each group through a pull request into `staging` (design Decision 15). Releases reach `main` only from `staging`.
 
 ## 1. Project skeleton
 
@@ -18,15 +20,18 @@ Tasks marked **(needs you)** need an account action, a choice of secret, or a si
 - [ ] 2.5 Add gate 1 (middleware sends visitors without a valid session to `/login`) and gate 2 (`requireAdmin` and `requireBrand(session, slug)` in every data read, answering 403), with placeholder `/admin` and `/brand/[slug]` pages rendered per request and sent with `Cache-Control: private, no-store`; verify with Playwright that a signed-out visitor is redirected, `nordwell` gets 403 on `/brand/peak`, `lumera` gets 403 on `/admin` and the admin opens `/brand/peak`, and with Vitest that `requireBrand` refuses another brand's slug when called directly
 - [ ] 2.6 Verify with Playwright that signing in as `nordwell`, signing out and signing in as `peak` on the same browser shows only Peak's page, with no Nordwell name in any response
 
-## 3. Pipeline and first deploy
+## 3. Pipeline, staging and first deploy
 
-- [ ] 3.1 **(needs you)** Create the Vercel project for this repo with Git auto-deploys turned off in `vercel.json`, and add Neon through the Vercel Marketplace; verify `vercel env ls` shows a database URL for production and preview
-- [ ] 3.2 **(needs you)** Choose the session secret and four account passwords, and store them with the Vercel token, org and project ids and the Neon API key and project id as GitHub secrets and Vercel environment variables; verify `gh secret list` and `vercel env ls` show every name and no value is in the repo
-- [ ] 3.3 Write the GitHub Actions check job: install, typecheck, lint, Vitest, a Postgres service container, migrate and seed it, build, and Playwright against that build; verify a push to a branch runs the job green
-- [ ] 3.4 Add the production job for `main`, run only when the check job passes: migrate and seed the production database, then build and deploy with the Vercel CLI; verify the live link shows the sign-in page and the admin account can sign in
-- [ ] 3.5 Add the preview job for other branches: create a Neon branch, migrate and seed it, and deploy a Vercel preview pointing at it; also delete the Neon branch when its Git branch is deleted; verify a branch push produces a preview link backed by its own Neon branch
-- [ ] 3.6 Verify that a failing test blocks deploys: push a branch with one deliberately failing test, confirm no deploy job ran, then remove the test
-- [ ] 3.7 Write the README's setup section (environment variables, local run, migrate and seed, the pipeline and how to roll back by promoting the previous deployment); verify the documented local commands run as written on a clean clone
+- [ ] 3.1 **(needs you)** Create the Vercel project for this repo with Git auto-deploys turned off in `vercel.json`, add Neon through the Vercel Marketplace, and create a persistent Neon `staging` branch; verify `vercel env ls` shows a production database URL and the Neon console lists the `staging` branch
+- [ ] 3.2 **(needs you)** Choose the session secret and four account passwords, and store them with the production and staging database URLs, the Vercel token, org and project ids, and the Neon API key and project id as GitHub secrets and Vercel environment variables; verify `gh secret list` and `vercel env ls` show every name and no value is in the repo
+- [ ] 3.3 Write the GitHub Actions check job, run on every push and pull request: install, typecheck, lint, Vitest, a Postgres service container, migrate and seed it, build, and Playwright against that build; verify a push to a feature branch runs the job green
+- [ ] 3.4 Add the production job, run only on `main` after the check job passes: migrate and seed the production database, then build and deploy with the Vercel CLI; verify the live link shows the sign-in page and the admin account can sign in
+- [ ] 3.5 Add the staging job, run only on `staging` after the check job passes: migrate and seed the Neon `staging` branch, deploy a Vercel preview pointing at it, and move the fixed staging link to that deploy; verify that merging a pull request into `staging` updates the staging link
+- [ ] 3.6 Add the feature-branch preview job: create a Neon branch from `staging`, migrate and seed it, and deploy a Vercel preview pointing at it; delete the Neon branch when its Git branch is deleted; verify a feature-branch push produces a preview link backed by its own Neon branch
+- [ ] 3.7 Add a check that fails any pull request into `main` whose source branch is not `staging`; verify a pull request from a feature branch into `main` fails it
+- [ ] 3.8 **(needs you)** Protect `main` and `staging` (no direct pushes; the check job required; on `main` also the source-branch check) and make `staging` the default branch; verify a direct push to `main` is rejected and a new pull request targets `staging`
+- [ ] 3.9 Verify that a failing test blocks deploys: open a pull request into `staging` with one deliberately failing test, confirm it cannot merge and no deploy job ran, then close it
+- [ ] 3.10 Write the README's setup section (environment variables, local run, migrate and seed, the feature → `staging` → `main` flow, and how to roll back by promoting the previous deployment); verify the documented local commands run as written on a clean clone
 
 ## 4. Workbook load and cleaning
 
@@ -64,7 +69,7 @@ Tasks marked **(needs you)** need an account action, a choice of secret, or a si
 
 ## 8. Live check and submission
 
-- [ ] 8.1 Merge to `main` and verify the pipeline runs green and deploys; on the live link, sign in as each account and confirm the 3 Dec attention list, the three brand banners and the 403 on another brand's page
+- [ ] 8.1 Release through staging: merge the last group into `staging`, check the staging link, then open and merge the `staging` → `main` pull request; verify the pipeline deploys production, and on the live link sign in as each account and confirm the 3 Dec attention list, the three brand banners and the 403 on another brand's page
 - [ ] 8.2 Write the one-page write-up (findings, what was built, what's next) from the data-issues log and the design decisions, with the live link and the four sign-ins; verify it fits on one page and every figure in it matches the live app
 - [ ] 8.3 **(needs you)** Record the 3-5 minute English screen recording on the live link, opening the app shortly before to wake the database; verify the length and that it shows both views
 - [ ] 8.4 Export the AI conversations for the submission; verify each file opens and covers planning through build

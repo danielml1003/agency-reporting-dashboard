@@ -284,9 +284,35 @@ request --> middleware ......... no valid token --> /login        gate 1
 
 - *Alternative considered:* REST API routes that the pages fetch. **Rejected** for this change: more code, and a second door to guard for every page. They can be added later for uploads or other clients.
 
-### 15. CI/CD: tests gate deploys
+### 15. CI/CD: changes go through staging, and tests gate every deploy
 
-The code lives in a GitHub repository. On every push, GitHub Actions runs these steps:
+The code lives in a GitHub repository with two long-lived branches:
+
+- **`main`** is production.
+- **`staging`** is a shared test environment, one step before production.
+
+Work happens on short-lived feature branches cut from `staging`. A change reaches production only along this path:
+
+```
+feature branch --PR--> staging --PR--> main
+      |                   |               |
+   checks,            checks,          checks,
+   preview deploy     staging deploy   production deploy
+   (own database      (persistent      (production
+    branch)            staging          database)
+                       database,
+                       fixed link)
+```
+
+**Branch rules:**
+
+- `main` and `staging` are protected: no direct pushes, and a pull request can merge only after the check job passes.
+- An extra check fails any pull request into `main` whose source branch isn't `staging`.
+- Pull requests merge with a merge commit, so `staging` and `main` keep a shared history.
+- No approvals are required: there is one developer, and GitHub doesn't let authors approve their own pull requests.
+- `staging` is the repository's default branch, so new pull requests target it.
+
+**The check job.** On every push and pull request, GitHub Actions runs these steps:
 
 1. Install dependencies.
 2. Typecheck.
@@ -297,19 +323,22 @@ The code lives in a GitHub repository. On every push, GitHub Actions runs these 
 7. Build the app.
 8. End-to-end tests (Playwright) against that build.
 
-If everything passes, what happens next depends on the branch:
+**Deploys.** If the checks pass, what happens next depends on the branch:
 
 - **`main`:** run the Drizzle migrations and the seed against the production database, then deploy to Vercel production with the Vercel CLI.
-- **Any other branch:** create a Neon branch (a copy of the production database), migrate and seed it, then deploy a Vercel preview pointing at it. A branch's migrations therefore never touch production.
+- **`staging`:** run the migrations and the seed against a persistent Neon `staging` branch, deploy a Vercel preview pointing at it, and move a fixed staging link (for example `agency-reporting-dashboard-staging.vercel.app`) to that deploy.
+- **A feature branch:** create a Neon branch from `staging`, migrate and seed it, then deploy a Vercel preview pointing at it. The Neon branch is deleted when the Git branch is. A feature branch's migrations therefore never touch staging or production.
 
 Vercel's automatic Git deploys are turned off, so no deploy can skip the tests.
 
-**Secrets** live in GitHub and Vercel secrets and are never committed: database URLs, the session signing secret, the account passwords and the Vercel token.
+**Secrets** live in GitHub and Vercel secrets and are never committed: the production and staging database URLs, the session signing secret, the account passwords, the Vercel token and the Neon API key.
 
 **No Docker images.** Docker is used only for the Postgres container in CI.
 
 *Alternatives considered:*
 
+- **`main` only, with a preview per branch** (the earlier plan). Fewer moving parts, but no shared, stable place to check a release before it reaches production.
+- **Vercel custom environments for staging.** They need a paid Vercel plan; a preview deploy behind a fixed link does the same job here.
 - **Vercel auto-deploy, with tests reported alongside.** A failing test wouldn't block a deploy.
 - **A Docker image on a container host (Render, Fly.io).** About 1-2 extra hours, and it gives up Vercel's built-in Next.js support.
 
@@ -376,7 +405,9 @@ The UI uses:
 - **A cached page is shown to the wrong user** → pages that read the session are rendered per request, and an end-to-end test signs in as two brands in a row.
 - **Secrets leak** → secrets live only in GitHub and Vercel; passwords are stored as hashes; the seed reads passwords from the environment.
 - **A session token can't be revoked before it expires** → 7-day expiry. Rotating the signing secret signs everyone out.
+- **`staging` and `main` drift apart** → `main` only takes merges from `staging`, enforced by a check, and both use merge commits.
+- **Staging adds setup before the first working link** → it reuses the preview deploy path with a fixed link and one persistent database branch. The build order is unchanged: the production deploy comes first.
 
 ## Migration Plan
 
-There are no existing users or data. Drizzle migrations create the schema, and the repeatable seed script loads the data. The source workbook is read and never modified. Deploys only go through the pipeline in Decision 15. Rolling back means promoting the previous Vercel deployment; this change's migrations only create tables, so the previous version still runs against them.
+There are no existing users or data. Drizzle migrations create the schema, and the repeatable seed script loads the data. The source workbook is read and never modified. Deploys only go through the pipeline in Decision 15, and a release reaches production only by merging `staging` into `main`. Rolling back means promoting the previous Vercel deployment; this change's migrations only create tables, so the previous version still runs against them.
