@@ -208,3 +208,96 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           DEPLOYMENT_URL: ${{ steps.deploy.outputs.url }}
+
+  # Decision 15: a push to any other branch (a feature branch) gets its own
+  # Neon branch, copied from `staging` on the first push and reused after
+  # that. It is migrated and seeded, then a Vercel preview is deployed that
+  # uses it, so a feature's migrations never touch staging or production.
+  # preview-cleanup.yml deletes the Neon branch with the Git branch.
+  preview:
+    name: preview
+    needs: check
+    if: >-
+      github.event_name == 'push' && startsWith(github.ref, 'refs/heads/')
+      && github.ref != 'refs/heads/main' && github.ref != 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # preview-cleanup.yml joins this group, so a branch's database is never
+    # deleted while its preview is still being deployed.
+    concurrency:
+      group: preview-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install the Vercel CLI
+        run: npm install --global vercel@59.1.4
+
+      # A branch deleted while this job waited behind `check` has already had
+      # its cleanup run; creating its database now would leave it behind for
+      # good. Once this job runs it holds the concurrency group, so a later
+      # cleanup waits for it.
+      - name: Check the branch still exists
+        run: |
+          if ! git ls-remote --exit-code --heads origin "$GITHUB_REF_NAME" >/dev/null; then
+            echo "::error::Branch $GITHUB_REF_NAME was deleted; no preview is deployed for it."
+            exit 1
+          fi
+
+      # The script prints only the connection URL, which is captured here and
+      # masked, password and all, before anything else can print it.
+      - name: Find or create this branch's Neon database
+        id: neon
+        run: |
+          url=$(bash .github/scripts/neon-branch.sh ensure "preview/$GITHUB_REF_NAME" staging)
+          password=${url#*://*:}
+          echo "::add-mask::$url"
+          echo "::add-mask::${password%%@*}"
+          echo "database-url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
+
+      - name: Migrate and seed this branch's database
+        uses: ./.github/actions/migrate-and-seed
+        with:
+          database-url: ${{ steps.neon.outputs.database-url }}
+          workbook-base64: ${{ secrets.WORKBOOK_XLSX_B64 }}
+          admin-password: ${{ secrets.ADMIN_PASSWORD }}
+          nordwell-password: ${{ secrets.NORDWELL_PASSWORD }}
+          lumera-password: ${{ secrets.LUMERA_PASSWORD }}
+          peak-password: ${{ secrets.PEAK_PASSWORD }}
+
+      - name: Fetch the Vercel preview settings
+        run: vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build
+        run: vercel build --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      # As in the staging job: the deploy is given its database and the
+      # session secret that staging and previews share.
+      - name: Deploy a preview
+        run: |
+          url=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN" \
+            --env DATABASE_URL="$DATABASE_URL" --env SESSION_SECRET="$SESSION_SECRET")
+          echo "Preview: $url"
+          echo "Preview of \`$GITHUB_REF_NAME\`: $url" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          DATABASE_URL: ${{ steps.neon.outputs.database-url }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
