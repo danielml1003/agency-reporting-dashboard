@@ -45,7 +45,7 @@ Work on one feature branch per group, cut from `staging`. Commit after each task
 
 ## 5. Metrics and alerts
 
-- [ ] 5.1 Write the period windows and cost per new customer from totals, leaving out untracked weeks; verify with Vitest Nordwell $31.86 (last 4 weeks) and $32.51 (since start), Lumera $53.08 since start (never $57.97) and $56.05 for last week
+- [x] 5.1 Write the period windows and cost per new customer from totals, leaving out untracked weeks; verify with Vitest Nordwell $31.86 (last 4 weeks) and $32.51 (since start), Lumera $53.08 since start (never $57.97) and $56.05 for last week
 - [ ] 5.2 Write spend plus fee, days of budget left with the run-out date, and on-credit debt growth, splitting weekly rows by day for brands without daily data; verify with Vitest Nordwell week 47 spend plus fee $7,034.71, Lumera about 3.2 days and Saturday 5 Dec, Nordwell about 24 days and Saturday 26 Dec, and Peak on credit at about $1,155 a day
 - [ ] 5.3 Write profit per week over weeks 45 to 48, spend per week with change since start, and the trend against the previous period; verify with Vitest profit of $556, $179 and $639, no profit figure using week 49, Peak at $6,802 a week up 130%, and Peak's trend up
 - [ ] 5.4 Write the untracked-week estimate and the second figure; verify with Vitest a ratio of about 0.677, about 93 new customers and about $49 for Lumera week 45, and $52.72 since start with the estimate
