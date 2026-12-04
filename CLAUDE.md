@@ -68,7 +68,8 @@ Each layer imports only from the layers listed in its row:
 | `src/server/db/` | Schema, migrations, queries | `domain` types |
 | `src/server/auth/` | Session, `requireAdmin`, `requireBrand` | `server/db` |
 | `src/server/projections/` | Admin view, brand view (allowlist) | `domain`, `server/db` |
-| `src/components/` | Shared UI; shadcn/ui copies in `ui/` | Projection types only |
+| `src/components/` | Shared UI; shadcn/ui copies in `ui/` | Projection types only, `lib` |
+| `src/lib/` | Small UI helpers, such as shadcn's `cn` | Nothing under `src/server/` |
 | `src/app/` | Pages (server components) and client components | `server/projections`, `server/auth`, `components` |
 
 - Everything under `src/server/` starts with `import "server-only"`.
