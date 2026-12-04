@@ -98,7 +98,7 @@ The rules always use the Last 4 weeks window, whatever the switch shows, so the 
 | Critical | Balance at or below $0 | Peak: −$4,477; top-up requested 12 Nov, no answer after 21 days |
 | Critical | Cost per new customer more than 20% over target | Peak: $61 vs $40, rising every full week since 9 Nov |
 | Urgent | Under 7 days of budget left | Lumera: ~3 days, runs out Sat 5 Dec |
-| Review | A campaign above 1.5× the brand target, or returning less than $1 of revenue per $1 of spend | Nordwell "Prospecting \| Video": $86 per new customer, $0.69 per $1 (26 Oct–2 Dec) |
+| Review | A campaign above 1.5× the brand target, or returning less than $1 of revenue per $1 of spend | Nordwell "Prospecting \| Video": $86 per new customer, $0.69 per $1 (weeks 46–49; the same over all daily data). Campaign figures leave out untracked weeks, or Lumera's Broad campaign would show $69.67 instead of $56.66 |
 | Opportunity | Cost per new customer under 80% of target with 14+ days of budget left | Nordwell: $32 vs $45 with 24 days left; ask the brand about a bigger budget |
 | Data | A week with Meta purchases but zero orders, plus the count of corrections | Lumera week of 2 Nov; corrections from Decision 2 |
 

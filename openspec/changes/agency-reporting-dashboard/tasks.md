@@ -1,0 +1,74 @@
+# Tasks
+
+Tasks marked **(needs you)** need an account action, a choice of secret, or a sign-in that only the user can do.
+
+## 1. Project skeleton
+
+- [ ] 1.1 Scaffold a Next.js app with TypeScript, the App Router, Tailwind and ESLint in the repo root, using npm and a current Next.js release (not affected by CVE-2025-29927); verify `npm run build` succeeds and `npm run dev` serves the start page
+- [ ] 1.2 Initialise shadcn/ui and add card, badge, table, button, input, label and toggle-group; verify the components exist under `components/ui` and the build still passes
+- [ ] 1.3 Add Vitest and Playwright with npm scripts `typecheck`, `lint`, `test` and `test:e2e`, each with one placeholder test; verify all four scripts pass locally
+- [ ] 1.4 Copy `weekly-and-daily-reports.xlsx` into `data/` and add `.env.example` listing `DATABASE_URL`, `SESSION_SECRET` and the four account passwords; verify the copy's SHA-256 equals the original's and `git status` does not list any `.env` file
+
+## 2. Database, accounts and sign-in
+
+- [ ] 2.1 Define the Drizzle schema (`users`, `brands`, `weeks`, `daily`, `data_issues`) using the node-postgres driver, and generate the first migration; verify the migration creates the five tables in a development database
+- [ ] 2.2 Write the account seed: four accounts with passwords hashed with Node's scrypt from environment variables, upserted by account name; verify with Vitest that stored values are not the plain passwords and that running the seed twice leaves four accounts
+- [ ] 2.3 Write the session module: issue and verify a signed token holding user id, role, brand id and a 7-day expiry, set as an HTTP-only, Secure, SameSite=Lax cookie; verify with Vitest that an altered token, an 8-day-old token and a token signed with a different secret are all rejected
+- [ ] 2.4 Build the sign-in page and sign-out action: one generic "Wrong account name or password" message, admin lands on `/admin`, a brand lands on `/brand/<its slug>`; verify with Playwright that all four accounts sign in and land correctly, and that a wrong password and an unknown account show the same message
+- [ ] 2.5 Add gate 1 (middleware sends visitors without a valid session to `/login`) and gate 2 (`requireAdmin` and `requireBrand(session, slug)` in every data read, answering 403), with placeholder `/admin` and `/brand/[slug]` pages rendered per request and sent with `Cache-Control: private, no-store`; verify with Playwright that a signed-out visitor is redirected, `nordwell` gets 403 on `/brand/peak`, `lumera` gets 403 on `/admin` and the admin opens `/brand/peak`, and with Vitest that `requireBrand` refuses another brand's slug when called directly
+- [ ] 2.6 Verify with Playwright that signing in as `nordwell`, signing out and signing in as `peak` on the same browser shows only Peak's page, with no Nordwell name in any response
+
+## 3. Pipeline and first deploy
+
+- [ ] 3.1 **(needs you)** Create the Vercel project for this repo with Git auto-deploys turned off in `vercel.json`, and add Neon through the Vercel Marketplace; verify `vercel env ls` shows a database URL for production and preview
+- [ ] 3.2 **(needs you)** Choose the session secret and four account passwords, and store them with the Vercel token, org and project ids and the Neon API key and project id as GitHub secrets and Vercel environment variables; verify `gh secret list` and `vercel env ls` show every name and no value is in the repo
+- [ ] 3.3 Write the GitHub Actions check job: install, typecheck, lint, Vitest, a Postgres service container, migrate and seed it, build, and Playwright against that build; verify a push to a branch runs the job green
+- [ ] 3.4 Add the production job for `main`, run only when the check job passes: migrate and seed the production database, then build and deploy with the Vercel CLI; verify the live link shows the sign-in page and the admin account can sign in
+- [ ] 3.5 Add the preview job for other branches: create a Neon branch, migrate and seed it, and deploy a Vercel preview pointing at it; also delete the Neon branch when its Git branch is deleted; verify a branch push produces a preview link backed by its own Neon branch
+- [ ] 3.6 Verify that a failing test blocks deploys: push a branch with one deliberately failing test, confirm no deploy job ran, then remove the test
+- [ ] 3.7 Write the README's setup section (environment variables, local run, migrate and seed, the pipeline and how to roll back by promoting the previous deployment); verify the documented local commands run as written on a clean clone
+
+## 4. Workbook load and cleaning
+
+- [ ] 4.1 Write the workbook reader with exceljs: read all nine tabs into typed raw rows without converting values; verify with Vitest the row count of each tab, that Lumera weeks 39 and 41 internal spend arrive as text, and that Peak's dates arrive as text
+- [ ] 4.2 Write the value parsers: currency text to number, month/day/year text to date, and spreadsheet date numbers to date; verify with Vitest that "$4,667.65" gives 4667.65 and "09/07/2026" gives 7 Sep 2026
+- [ ] 4.3 Write the cleaning step with condition-triggered fixes and a log entry for each: duplicate weeks resolved against daily data (fail if none match), weeks rebuilt from daily data when their row falls short, total rows ignored, partial week marked, untracked weeks marked, brands without daily data recorded, and the profit total's double count; verify with Vitest that Nordwell week 44 has 198 new customers and $15,003.25 revenue, week 47 has spend $6,117.14, fee $917.57, 197 new customers and $15,733.23 revenue, Lumera's total spend is $54,025.66, Peak week 37 starts 7 Sep 2026, week 49 is partial with 3 days, Lumera week 45 is not tracked, and the log has exactly the nine entries from the spec, with the brand's original values on weeks 44 and 47
+- [ ] 4.4 Write the ledger check: every week's balance equals the previous balance plus top-up minus spend and fee, and the fee is 15% of spend, else the load fails naming the brand and week; verify with Vitest that the cleaned data passes and that fixtures with a broken balance, or a duplicate week matching no daily data, fail with the brand and week named
+- [ ] 4.5 Write the seed command that runs reader, cleaning and ledger check, then upserts brands, weeks, daily rows, data issues and accounts in one transaction; verify that running it twice against the test database gives identical row counts and values, and that the workbook's SHA-256 is unchanged afterwards
+- [ ] 4.6 Add a README section listing the nine data issues and the fix for each; verify it matches the seeded `data_issues` rows
+
+## 5. Metrics and alerts
+
+- [ ] 5.1 Write the period windows and cost per new customer from totals, leaving out untracked weeks; verify with Vitest Nordwell $31.86 (last 4 weeks) and $32.51 (since start), Lumera $53.08 since start (never $57.97) and $56.05 for last week
+- [ ] 5.2 Write spend plus fee, days of budget left with the run-out date, and on-credit debt growth, splitting weekly rows by day for brands without daily data; verify with Vitest Nordwell week 47 spend plus fee $7,034.71, Lumera about 3.2 days and Saturday 5 Dec, Nordwell about 24 days and Saturday 26 Dec, and Peak on credit at about $1,155 a day
+- [ ] 5.3 Write profit per week over weeks 45 to 48, spend per week with change since start, and the trend against the previous period; verify with Vitest profit of $556, $179 and $639, no profit figure using week 49, Peak at $6,802 a week up 130%, and Peak's trend up
+- [ ] 5.4 Write the untracked-week estimate and the second figure; verify with Vitest a ratio of about 0.677, about 93 new customers and about $49 for Lumera week 45, and $52.72 since start with the estimate
+- [ ] 5.5 Write campaign results over the selected period, limited to daily data and leaving out untracked days; verify with Vitest Nordwell "Prospecting | Video" at about $86 and $0.69 per $1 over weeks 46 to 49, and Lumera "Prospecting | Broad" at about $56.66, not $69.67, over all daily data
+- [ ] 5.6 Write the attention rules, suggestions and ranking; verify with Vitest that the 3 Dec list is exactly the seven items from the spec in order, that it is the same whatever period is passed, that Lumera gets no cost item, that a brand on credit gets no urgent item, and that the Peak cost item suggests about $3,500 a week with the management note beside it
+
+## 6. Admin overview
+
+- [ ] 6.1 Build the server-only admin projection and the `/admin` page: the needs-attention list first, and a period switch kept in the URL that defaults to Last 4 weeks; verify with Playwright that the list is the first content and starts with Peak's two critical items
+- [ ] 6.2 Build the brand cards: status badge, cost per new customer against target with trend and this week's figure, balance with days left or on credit, spend per week with change, profit per week, and a link to the brand's own report; verify with Playwright Nordwell's $31.86 and $556, Peak's on-credit line and $6,802 up 130%, badges critical, urgent and review, and that Since start shows Nordwell at $32.51 while the list and profit stay the same
+- [ ] 6.3 Build the shared weekly chart (target reference line, dashed estimate bar) and the admin brand detail page with the full weekly table, internal notes, corrected marks and the "3 days so far" label; verify with Playwright that Peak's detail shows agency costs and the Brands-tab note, Nordwell weeks 44 and 47 are marked corrected, and Lumera week 45 shows "not tracked" with an estimate bar
+- [ ] 6.4 Add the campaign breakdown to the brand detail, with the no-daily-data message for Peak and the "daily data starts 26 Oct" note on Since start; verify with Playwright that Nordwell's "Prospecting | Video" is marked for review and Peak shows the message
+- [ ] 6.5 Build the data-issues page from the `data_issues` table; verify with Playwright nine entries, the Lumera entry explaining the $57.97 figure, and the profit entry showing $5,793.84 and $5,358.52
+
+## 7. Brand report
+
+- [ ] 7.1 Build the server-only brand projection field by field from the allowlist; verify with Vitest, for every brand, that its keys are all on the allowlist, that it holds no other brand's id or name, that its serialized form contains none of "Do not mention", "monthly spend goal", "Slow to pay", "bigger budget" or any agency cost or profit value, and that a field added to the internal record does not appear in it
+- [ ] 7.2 Build the `/brand/[slug]` page: budget banner in its three states, period summary, weekly table with "Top-up received", and the shared chart against the brand's target; verify with Playwright Peak's exact banner text, Lumera's banner with Saturday 5 Dec, Nordwell's banner with about 24 days and no top-up request, and Nordwell's summary at $31.86
+- [ ] 7.3 Add corrected marks with the original values and the explanation sentence; verify with Playwright that Nordwell's week of 16 Nov shows $6,117 (report said $5,195), 197 (report said 167) and the Sunday 22 Nov sentence, that the week of 26 Oct shows 198 (report said 189), and that Lumera weeks 39 and 41 have no mark
+- [ ] 7.4 Add the untracked-week display: "not tracked" with its reason, the dashed estimate bar, and the second figure when the period includes it; verify with Playwright that Lumera's Since start shows $53.08 with "$52.72 including the week 45 estimate"
+- [ ] 7.5 Verify with Playwright that the raw responses for each brand page, including embedded page data, contain no internal strings, no other brand's name and no campaign figures
+
+## 8. Live check and submission
+
+- [ ] 8.1 Merge to `main` and verify the pipeline runs green and deploys; on the live link, sign in as each account and confirm the 3 Dec attention list, the three brand banners and the 403 on another brand's page
+- [ ] 8.2 Write the one-page write-up (findings, what was built, what's next) from the data-issues log and the design decisions, with the live link and the four sign-ins; verify it fits on one page and every figure in it matches the live app
+- [ ] 8.3 **(needs you)** Record the 3-5 minute English screen recording on the live link, opening the app shortly before to wake the database; verify the length and that it shows both views
+- [ ] 8.4 Export the AI conversations for the submission; verify each file opens and covers planning through build
+
+## Workflow follow-up
+
+- Archive the change with `/opsx:archive` after the submission is sent.
