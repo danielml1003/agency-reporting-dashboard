@@ -13,6 +13,7 @@ Ground rules for this repository: a reporting dashboard for a marketing agency, 
   After the change is archived, the specs live in `openspec/specs/`.
 - The specs outrank memory and habit. If the code, a spec and the design disagree, stop and say so. Fix the plan first (`/opsx:update`), then the code.
 - The workbook `data/weekly-and-daily-reports.xlsx` is read-only. Nothing writes to it.
+- The workbook is never committed. The repo is public and the file holds internal notes, so git ignores it, and CI decodes it from a secret (design Decision 15).
 - The data ends Wednesday 2 Dec 2026, and "today" is Thursday 3 Dec 2026. The app takes that date from the data, never from the system clock.
 
 ## Check before answering
