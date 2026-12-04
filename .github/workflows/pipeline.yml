@@ -75,15 +75,7 @@ jobs:
       - name: Install the Playwright browser
         run: npx playwright install --with-deps chromium
 
+      # No report or trace upload: the repository is public, so anyone could
+      # download them, and they hold page contents seeded from the workbook.
       - name: End-to-end tests
         run: npm run test:e2e
-
-      - name: Keep the Playwright report
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 7
