@@ -2,14 +2,15 @@
 
 Tasks marked **(needs you)** need an account action, a repository setting, a choice of secret, or a sign-in that the user must do or approve.
 
-Work on a feature branch cut from `staging`, and land each group through a pull request into `staging` (design Decision 15). Releases reach `main` only from `staging`.
+Work on one feature branch per group, cut from `staging`. Commit after each task, then land the group through a pull request into `staging` and stop for review (`CLAUDE.md`; design Decision 15). Releases reach `main` only from `staging`.
 
 ## 1. Project skeleton
 
 - [ ] 1.1 Scaffold a Next.js app with TypeScript, the App Router, Tailwind, ESLint and a `src/` directory in the repo root, laid out by the layer table in `CLAUDE.md`, using npm and a current Next.js release (not affected by CVE-2025-29927); verify `npm run build` succeeds and `npm run dev` serves the start page
 - [ ] 1.2 Initialise shadcn/ui and add card, badge, table, button, input, label and toggle-group; verify the components exist under `src/components/ui` and the build still passes
 - [ ] 1.3 Add Vitest and Playwright with npm scripts `typecheck`, `lint`, `test` and `test:e2e`, each with one placeholder test; verify all four scripts pass locally
-- [ ] 1.4 Copy `weekly-and-daily-reports.xlsx` into `data/` and add `.env.example` listing `DATABASE_URL`, `SESSION_SECRET` and the four account passwords; verify the copy's SHA-256 equals the original's and `git status` does not list any `.env` file
+- [ ] 1.4 Configure ESLint to enforce the size and type limits in `CLAUDE.md`: `max-lines-per-function` 40 in `.ts` and 120 in `.tsx`, and `max-lines` 300, both skipping blank lines and comments; `max-params` 3; `max-depth` 2; `react/jsx-max-depth` 4; `no-nested-ternary`; and `@typescript-eslint/no-explicit-any` and `@typescript-eslint/no-non-null-assertion` as errors. Test files skip the two line limits, and `src/components/ui/` skips all size rules. Verify that a deliberately oversized function makes `npm run lint` fail, then remove it
+- [ ] 1.5 Copy `weekly-and-daily-reports.xlsx` into `data/` and add `.env.example` listing `DATABASE_URL`, `SESSION_SECRET` and the four account passwords; verify the copy's SHA-256 equals the original's and `git status` does not list any `.env` file
 
 ## 2. Database, accounts and sign-in
 
