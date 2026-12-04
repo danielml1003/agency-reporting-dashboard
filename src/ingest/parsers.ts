@@ -1,8 +1,5 @@
+import type { IsoDate } from "@/domain/report-data";
 import type { RawCell } from "./tab-reader";
-
-// Calendar dates are "YYYY-MM-DD" strings, as the database stores them, so no
-// time zone can move a day.
-export type IsoDate = string;
 
 // Currency stored as text, as in Lumera's "$4,667.65" (Decision 2, issue 3):
 // an optional minus, an optional "$", digits with optional thousands commas,
