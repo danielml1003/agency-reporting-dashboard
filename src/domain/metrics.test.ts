@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadWorkbookData, type WorkbookData } from "@/test/workbook-data";
-import { weeksCostPerNewCustomerCents } from "./metrics";
+import { costTrend, profitPerWeekCents, spendPerWeek, weeksCostPerNewCustomerCents } from "./metrics";
 import { DEFAULT_PERIOD, previousPeriodWeeks, weeksInPeriod, type PeriodId } from "./periods";
 
 // Ratios are rounded only for display, as the views will.
@@ -58,5 +58,41 @@ describe("cost per new customer over a period", () => {
 
   it("no new customers gives no figure", () => {
     expect(weeksCostPerNewCustomerCents([{ spendCents: 100, newCustomers: 0, notTracked: false }])).toBeNull();
+  });
+});
+
+describe("weekly figures", () => {
+  let workbook: WorkbookData;
+
+  beforeAll(async () => {
+    workbook = await loadWorkbookData();
+  });
+
+  it("Profit per week on 3 Dec: $556, $179 and $639 over weeks 45 to 48", () => {
+    const profit = (slug: string) => Math.round((profitPerWeekCents(workbook.brandData(slug).weeks) ?? 0) / 100);
+    expect([profit("nordwell"), profit("lumera"), profit("peak")]).toEqual([556, 179, 639]);
+  });
+
+  it("The partial week's loss is not shown: no profit figure includes week 49", () => {
+    for (const brand of workbook.data.brands) {
+      const withoutWeek49 = brand.weeks.filter((week) => week.weekNumber !== 49);
+      expect(profitPerWeekCents(brand.weeks)).toBe(profitPerWeekCents(withoutWeek49));
+    }
+  });
+
+  it("Peak: spend per week $6,802, up 130% since start", () => {
+    const peak = spendPerWeek(workbook.brandData("peak").weeks);
+    expect(peak?.spendCents).toBe(680_208);
+    expect(Math.round((peak?.changeSinceStart ?? 0) * 100)).toBe(130);
+  });
+
+  it("Peak is rising: weeks 46 to 49 against weeks 42 to 45", () => {
+    const weeks = workbook.brandData("peak").weeks;
+    expect(costTrend(weeksInPeriod(weeks, "last-4-weeks"), previousPeriodWeeks(weeks, "last-4-weeks"))).toBe("up");
+  });
+
+  it("Since start has no trend", () => {
+    const weeks = workbook.brandData("peak").weeks;
+    expect(costTrend(weeksInPeriod(weeks, "since-start"), previousPeriodWeeks(weeks, "since-start"))).toBeNull();
   });
 });
