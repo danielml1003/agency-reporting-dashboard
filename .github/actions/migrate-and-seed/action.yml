@@ -1,0 +1,47 @@
+name: Migrate and seed
+description: >
+  Decodes the workbook, then runs the Drizzle migrations and the seed against
+  one database. Every deploy job runs this before it deploys (design
+  Decision 15). The seed fails loudly on a missing password, and the
+  migration on a missing database URL.
+inputs:
+  database-url:
+    description: The database to migrate and seed.
+    required: true
+  workbook-base64:
+    description: The workbook, base64-encoded (the WORKBOOK_XLSX_B64 secret).
+    required: true
+  admin-password:
+    description: Password for the admin account.
+    required: true
+  nordwell-password:
+    description: Password for the nordwell brand account.
+    required: true
+  lumera-password:
+    description: Password for the lumera brand account.
+    required: true
+  peak-password:
+    description: Password for the peak brand account.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/decode-workbook
+      with:
+        workbook-base64: ${{ inputs.workbook-base64 }}
+
+    - name: Migrate
+      shell: bash
+      run: npm run db:migrate
+      env:
+        DATABASE_URL: ${{ inputs.database-url }}
+
+    - name: Seed
+      shell: bash
+      run: npm run db:seed
+      env:
+        DATABASE_URL: ${{ inputs.database-url }}
+        ADMIN_PASSWORD: ${{ inputs.admin-password }}
+        NORDWELL_PASSWORD: ${{ inputs.nordwell-password }}
+        LUMERA_PASSWORD: ${{ inputs.lumera-password }}
+        PEAK_PASSWORD: ${{ inputs.peak-password }}

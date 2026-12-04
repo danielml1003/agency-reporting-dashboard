@@ -111,23 +111,15 @@ jobs:
       - name: Install the Vercel CLI
         run: npm install --global vercel@59.1.4
 
-      - uses: ./.github/actions/decode-workbook
+      - name: Migrate and seed the production database
+        uses: ./.github/actions/migrate-and-seed
         with:
+          database-url: ${{ secrets.PRODUCTION_DATABASE_URL }}
           workbook-base64: ${{ secrets.WORKBOOK_XLSX_B64 }}
-
-      - name: Migrate the production database
-        run: npm run db:migrate
-        env:
-          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
-
-      - name: Seed the production database
-        run: npm run db:seed
-        env:
-          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
-          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-          NORDWELL_PASSWORD: ${{ secrets.NORDWELL_PASSWORD }}
-          LUMERA_PASSWORD: ${{ secrets.LUMERA_PASSWORD }}
-          PEAK_PASSWORD: ${{ secrets.PEAK_PASSWORD }}
+          admin-password: ${{ secrets.ADMIN_PASSWORD }}
+          nordwell-password: ${{ secrets.NORDWELL_PASSWORD }}
+          lumera-password: ${{ secrets.LUMERA_PASSWORD }}
+          peak-password: ${{ secrets.PEAK_PASSWORD }}
 
       # The deployed app reads DATABASE_URL and SESSION_SECRET from Vercel's
       # production environment at runtime; the build itself needs neither.
@@ -145,3 +137,74 @@ jobs:
         run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+  # Decision 15: a push to staging (a merged pull request) migrates and seeds
+  # the persistent Neon `staging` branch, deploys a Vercel preview that uses
+  # it, and moves the fixed staging link to that preview. It runs only after
+  # the check job passes, with credentials handled as in the production job.
+  staging:
+    name: staging
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: staging
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      STAGING_LINK: agency-reporting-dashboard-staging.vercel.app
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install the Vercel CLI
+        run: npm install --global vercel@59.1.4
+
+      - name: Migrate and seed the staging database
+        uses: ./.github/actions/migrate-and-seed
+        with:
+          database-url: ${{ secrets.STAGING_DATABASE_URL }}
+          workbook-base64: ${{ secrets.WORKBOOK_XLSX_B64 }}
+          admin-password: ${{ secrets.ADMIN_PASSWORD }}
+          nordwell-password: ${{ secrets.NORDWELL_PASSWORD }}
+          lumera-password: ${{ secrets.LUMERA_PASSWORD }}
+          peak-password: ${{ secrets.PEAK_PASSWORD }}
+
+      - name: Fetch the Vercel preview settings
+        run: vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build
+        run: vercel build --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+      # Vercel's preview settings hold no database or session secret (Neon is
+      # connected to production only), so this deploy is given the staging
+      # database and the session secret that staging and previews share.
+      - name: Deploy a preview
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt --token="$VERCEL_TOKEN" \
+            --env DATABASE_URL="$DATABASE_URL" --env SESSION_SECRET="$SESSION_SECRET")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          SESSION_SECRET: ${{ secrets.SESSION_SECRET }}
+
+      - name: Move the staging link to this preview
+        run: vercel alias set "$DEPLOYMENT_URL" "$STAGING_LINK" --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.url }}
