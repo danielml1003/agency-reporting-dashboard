@@ -20,8 +20,10 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    // Design Decision 15: CI tests the production build; locally, the dev server.
-    command: isCI ? `npm run start -- --port ${PORT}` : `npm run dev -- --port ${PORT}`,
+    // Design Decision 15: test the production build. The dev server sends other
+    // Cache-Control headers and puts server stack traces in error pages, so it
+    // can't stand in for production. CI builds in an earlier step.
+    command: isCI ? `npm run start -- --port ${PORT}` : `npm run build && npm run start -- --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !isCI,
     timeout: 120_000,

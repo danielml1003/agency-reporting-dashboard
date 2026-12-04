@@ -24,5 +24,10 @@ export default defineConfig({
     // .tsx tests need a DOM environment; add jsdom with the first component test.
     include: ["src/**/*.test.ts"],
     environment: "node",
+    env: {
+      // Next.js sets this when next.config.ts turns on experimental.authInterrupts;
+      // gate 2's forbidden() refuses to run without it.
+      __NEXT_EXPERIMENTAL_AUTH_INTERRUPTS: "true",
+    },
   },
 });
