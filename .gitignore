@@ -22,8 +22,14 @@ playwright/.cache/
 .env.*
 !.env.example
 
+# Spreadsheets: the source workbook holds internal notes, and the repo is public (design Decision 15)
+*.xlsx
+
 # Vercel
 .vercel
+
+# Certificates and keys
+*.pem
 
 # Logs and OS files
 *.log

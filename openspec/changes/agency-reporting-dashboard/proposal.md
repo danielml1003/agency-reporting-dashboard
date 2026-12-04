@@ -64,6 +64,6 @@ None. The project has no existing specs.
 
 - **New web app:** Next.js (TypeScript) on Vercel, Postgres on Neon (through the Vercel Marketplace), Drizzle, Tailwind, shadcn/ui and Recharts. No existing code is affected.
 - **New infrastructure:** a GitHub repository with protected `main` and `staging` branches, a GitHub Actions pipeline (Vitest, Playwright, a throwaway Postgres container), a Neon project with a persistent staging branch and a branch per preview, and a Vercel project with a fixed staging link. Secrets are kept in GitHub and Vercel: database URLs, the session signing secret, the account passwords, the Vercel token and the Neon API key.
-- **Input:** `weekly-and-daily-reports.xlsx` (9 tabs), kept in the repo as the seed source. It is never modified.
+- **Input:** `weekly-and-daily-reports.xlsx` (9 tabs), the seed source. It is never modified. It stays out of the repo, which is public, because it holds internal notes. Locally it sits in `data/`, which git ignores; CI decodes it from an encrypted GitHub secret.
 - **Reviewer access:** a live link with a login page. The admin and brand credentials go in the submission write-up.
 - The submission video and one-page write-up draw on the data-issues log and the design decisions.
