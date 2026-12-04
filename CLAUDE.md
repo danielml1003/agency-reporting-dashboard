@@ -14,6 +14,7 @@ Ground rules for this repository: a reporting dashboard for a marketing agency, 
 - The specs outrank memory and habit. If the code, a spec and the design disagree, stop and say so. Fix the plan first (`/opsx:update`), then the code.
 - The workbook `data/weekly-and-daily-reports.xlsx` is read-only. Nothing writes to it.
 - The workbook is never committed. The repo is public and the file holds internal notes, so git ignores it, and CI decodes it from a secret (design Decision 15).
+- Next.js 16 differs from older versions. Before writing Next.js code, read @AGENTS.md and the matching guide in `node_modules/next/dist/docs/`. `next dev` maintains `AGENTS.md`, so commit its changes as they appear. Treat upgrade reminders from `next dev` or `next build` as follow-ups to report, never as work inside a task.
 - The data ends Wednesday 2 Dec 2026, and "today" is Thursday 3 Dec 2026. The app takes that date from the data, never from the system clock.
 
 ## Check before answering

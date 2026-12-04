@@ -25,6 +25,9 @@ playwright/.cache/
 # Vercel
 .vercel
 
+# Certificates and keys
+*.pem
+
 # Logs and OS files
 *.log
 npm-debug.log*
