@@ -70,7 +70,7 @@ npm run db:migrate
 npm run db:seed
 ```
 
-`db:migrate` applies the Drizzle migrations in `src/server/db/migrations/`. `db:seed` reads the workbook and loads the brands and the four accounts. Both read `.env.local`, and both can run again at any time: the seed updates existing rows instead of adding copies. The seed stops at the first failed check, for example a missing password or a missing workbook. It doesn't check the workbook's SHA-256: check that yourself as [`data/README.md`](data/README.md) describes (CI checks it before every seed).
+`db:migrate` applies the Drizzle migrations in `src/server/db/migrations/`. `db:seed` reads the workbook, cleans it (see [Data issues](#data-issues)), checks the balance ledger, and loads the brands, weeks, daily rows, data issues and the four accounts in one transaction. Both read `.env.local`, and both can run again at any time: the seed updates existing rows instead of adding copies. The seed stops at the first failed check, for example a missing password or a missing workbook. It doesn't check the workbook's SHA-256: check that yourself as [`data/README.md`](data/README.md) describes (CI checks it before every seed).
 
 After changing `src/server/db/schema.ts`, generate a migration with `npm run db:generate` and commit it.
 
@@ -88,6 +88,24 @@ npm run test:e2e
 
 - `npm test` runs the Vitest unit tests. Database tests create their own database on the `DATABASE_URL` server and drop it afterwards, so the user in `DATABASE_URL` needs permission to create databases. The Docker database above has it.
 - `npm run test:e2e` builds the app, starts it on port 3100 and runs the Playwright tests against it. It signs in with the passwords in `.env.local`, so seed first. `npx playwright install chromium` is needed once, to download the browser. On Linux, use `npx playwright install --with-deps chromium` to also install the system libraries it needs, as CI does.
+
+## Data issues
+
+The workbook has nine known source errors (design Decision 2). The seed never edits the workbook. Each fix in `src/ingest/cleaning/fixes/` detects its error from the data, corrects the cleaned dataset, and logs one row in the `data_issues` table with the evidence. The admin view shows that log. After all fixes, every week's balance must equal the previous balance plus top-up minus spend and fee, with the fee at the brand's rate of spend; otherwise the seed stops and names the brand and week.
+
+| # | Issue | Weeks | Fix | Changes what the brand was told? |
+|---|---|---|---|---|
+| 1 | Nordwell week 44 appears twice in the internal tab | 44 | Keep row 8: 198 new customers and revenue $15,003.25. | Yes |
+| 2 | Nordwell week 47 is missing Sunday 22 Nov | 47 | Rebuild the week from daily data: spend $6,117.14, fee $917.57, 197 new customers and revenue $15,733.23. | Yes |
+| 3 | Lumera Skin weeks 39 and 41: internal money typed as text | 39, 41 | Read the text as numbers. Every total and ratio is computed from the cleaned weeks. | No |
+| 4 | Peak & Pine Coffee's dates are text in month/day/year order | 37–49 | Read the dates explicitly as month/day/year. | No |
+| 5 | Total rows average the weekly ratios instead of dividing totals | All | Ignore all total rows and compute every total from the cleaned weeks. | Yes |
+| 6 | Week 49 is partial | 49 | Label it "3 days so far" and leave it out of profit figures. | No |
+| 7 | Lumera Skin week 45 has Meta purchases but no orders | 45 | Mark the week not tracked. Its spend still counts toward spend, fee and balance; its results never enter a main figure, and a labelled estimate is shown beside it (Decision 8). | Yes |
+| 8 | Peak & Pine Coffee has no daily tab | – | No campaign breakdown for Peak & Pine Coffee; both views say why. Its weeks can't be checked against daily data. | No |
+| 9 | Nordwell's internal profit total counts week 44 twice | 44 | Recompute from the fixed weeks: $5,358.52 since start. | No (internal only) |
+
+Where a fix changes a week the brand was already sent (weeks 44 and 47), the log keeps the brand's original values, and the brand view marks the week "Corrected" (Decision 7). A unit test (`src/ingest/readme-data-issues.test.ts`) fails if this table and the seeded log disagree.
 
 ## From a feature branch to production
 
