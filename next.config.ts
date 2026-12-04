@@ -5,6 +5,10 @@ import type { NextConfig } from "next";
 // keeps hidden in the DOM after navigation, would let one brand's page outlive
 // its session on a shared browser.
 const nextConfig: NextConfig = {
+  experimental: {
+    // Gate 2 answers 403 through forbidden(), which needs this flag in Next 16.
+    authInterrupts: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

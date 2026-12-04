@@ -248,7 +248,7 @@ The app is built with Next.js (TypeScript throughout) and hosted on Vercel.
 | `daily` | Date, campaign and the daily measures |
 | `data_issues` | Issue, evidence, fix, whether the brand sees it, and the original values shown in a "corrected" mark |
 
-**How data gets in.** Only the TypeScript clean/seed script writes data. It reads the workbook from `data/`, where git ignores it (see Decision 15 for how CI gets it), applies the fixes from Decision 2, and upserts rows, so running it twice gives the same result.
+**How data gets in.** Only the TypeScript clean/seed script writes data. It reads the workbook from `data/`, where git ignores it (see Decision 15 for how CI gets it), applies the fixes from Decision 2, and upserts rows, so running it twice gives the same result. The seed grows in two steps: from the start it reads the Brands tab and creates the brands and the four accounts, so sign-in works before the weekly data is loaded (see the build order under Risks); the weekly, daily and data-issue load is added later. Every environment that seeds therefore needs the workbook from the first deploy on.
 
 **Why a database when the data is fixed:** it gives the accounts a real home now, and it's the store that future writes (uploads, settings, notes) will need.
 
