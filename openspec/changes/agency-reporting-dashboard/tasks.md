@@ -14,7 +14,7 @@ Work on one feature branch per group, cut from `staging`. Commit after each task
 
 ## 2. Database, accounts and sign-in
 
-- [ ] 2.1 Define the Drizzle schema (`users`, `brands`, `weeks`, `daily`, `data_issues`) using the node-postgres driver, and generate the first migration; verify the migration creates the five tables in a development database
+- [x] 2.1 Define the Drizzle schema (`users`, `brands`, `weeks`, `daily`, `data_issues`) using the node-postgres driver, and generate the first migration; verify the migration creates the five tables in a development database
 - [ ] 2.2 Write the account seed: four accounts with passwords hashed with Node's scrypt from environment variables, upserted by account name; verify with Vitest that stored values are not the plain passwords and that running the seed twice leaves four accounts
 - [ ] 2.3 Write the session module: issue and verify a signed token holding user id, role, brand id and a 7-day expiry, set as an HTTP-only, Secure, SameSite=Lax cookie; verify with Vitest that an altered token, an 8-day-old token and a token signed with a different secret are all rejected
 - [ ] 2.4 Build the sign-in page and sign-out action: one generic "Wrong account name or password" message, admin lands on `/admin`, a brand lands on `/brand/<its slug>`; verify with Playwright that all four accounts sign in and land correctly, and that a wrong password and an unknown account show the same message
