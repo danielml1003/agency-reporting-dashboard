@@ -74,6 +74,12 @@ export function readRawWorkbook(workbook: Workbook): RawWorkbook {
   };
 }
 
+export function findBrandRecord(raw: RawWorkbook, slug: string): BrandRecord {
+  const brand = raw.brands.find((candidate) => candidate.slug === slug);
+  if (!brand) throw new Error(`The Brands tab has no record for "${slug}".`);
+  return brand;
+}
+
 function readBrandTabs(workbook: Workbook, brand: BrandListing): RawBrandTabs {
   const dailyTab = workbook.getWorksheet(dailyTabName(brand));
   return {

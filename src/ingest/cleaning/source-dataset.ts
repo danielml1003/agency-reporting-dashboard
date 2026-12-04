@@ -8,6 +8,7 @@ import type {
   RawInternalWeeklyRow,
   RawWorkbook,
 } from "../raw-workbook";
+import { findBrandRecord } from "../raw-workbook";
 import type { RawCell } from "../tab-reader";
 import { parseWeekNumber, readCells, requireInteger, type CellReader } from "./cell-reader";
 import type { CleaningDataset, ReportedWeek, SourceBrand, SourceDay, SourceWeek } from "./source-data";
@@ -20,14 +21,8 @@ type MeasureColumn = "spend" | "impressions" | "linkClicks" | "metaPurchases" | 
 // Types every row of the raw workbook, setting the total rows aside. No
 // value is corrected here; the fixes do that and log it.
 export function buildSourceDataset(raw: RawWorkbook): CleaningDataset {
-  const brands = raw.tabs.map((tabs) => buildSourceBrand(tabs, findBrand(raw, tabs.slug)));
+  const brands = raw.tabs.map((tabs) => buildSourceBrand(tabs, findBrandRecord(raw, tabs.slug)));
   return { dataEndDate: findDataEndDate(brands), brands };
-}
-
-function findBrand(raw: RawWorkbook, slug: string): BrandRecord {
-  const brand = raw.brands.find((candidate) => candidate.slug === slug);
-  if (!brand) throw new Error(`The Brands tab has no record for "${slug}".`);
-  return brand;
 }
 
 function buildSourceBrand(tabs: RawBrandTabs, brand: BrandRecord): SourceBrand {

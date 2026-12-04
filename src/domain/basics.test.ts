@@ -58,7 +58,7 @@ describe("measures", () => {
 });
 
 describe("ledger", () => {
-  it("Ledger holds after the week 47 fix", () => {
+  it("the expected balance is previous balance plus top-up minus spend and fee", () => {
     const week = { topUpCents: 0, spendCents: 611_714, feeCents: 91_757, balanceCents: 3_274_603 };
     expect(expectedBalanceCents(3_978_074, week)).toBe(3_274_603);
     expect(ledgerGapCents(3_978_074, week)).toBe(0);
