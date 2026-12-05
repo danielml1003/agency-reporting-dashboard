@@ -10,7 +10,7 @@ export function BrandCard({ card }: { card: AdminBrandCard }) {
     <Card role="region" aria-labelledby={`card-${card.slug}`}>
       <CardHeader>
         <CardTitle>
-          <h3 id={`card-${card.slug}`} className="text-base font-semibold">
+          <h3 id={`card-${card.slug}`} className="text-section">
             {card.name}
           </h3>
         </CardTitle>
@@ -22,10 +22,10 @@ export function BrandCard({ card }: { card: AdminBrandCard }) {
         <FigureList figures={card.figures} />
       </CardContent>
       <CardFooter className="flex justify-between gap-3 border-t py-3">
-        <Link href={card.detailHref} className="text-sm font-medium underline-offset-4 hover:underline">
+        <Link href={card.detailHref} className="text-sm font-medium text-primary underline-offset-4 hover:underline">
           Details
         </Link>
-        <Link href={card.reportHref} className="text-sm underline-offset-4 hover:underline">
+        <Link href={card.reportHref} className="text-sm font-medium text-primary underline-offset-4 hover:underline">
           Open {card.name}&apos;s report
         </Link>
       </CardFooter>

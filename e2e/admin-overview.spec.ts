@@ -83,6 +83,22 @@ test.describe("admin overview", () => {
     await expect(list).toHaveText(onDefault);
   });
 
+  test("An item opens its brand: on Since start, Peak's critical balance item opens Peak's detail on Since start, and the data item opens the data-issues page", async ({
+    page,
+  }) => {
+    await page.getByRole("radiogroup", { name: "Period" }).getByRole("radio", { name: "Since start" }).click();
+    await expect(page).toHaveURL("/admin?period=since-start");
+    const items = page.getByRole("region", { name: "Needs attention today" }).getByRole("listitem");
+
+    await items.filter({ hasText: "Peak & Pine Coffee: balance −$4,477.00" }).getByRole("link").click();
+    await expect(page).toHaveURL("/admin/brands/peak?period=since-start");
+    await expect(page.getByRole("radio", { name: "Since start" })).toHaveAttribute("aria-checked", "true");
+
+    await page.goBack();
+    await items.filter({ hasText: "9 data issues found and fixed" }).getByRole("link").click();
+    await expect(page).toHaveURL("/admin/data-issues");
+  });
+
   test("Previewing Peak's report: the card links to the report Peak sees", async ({ page }) => {
     await page
       .getByRole("region", { name: "Peak & Pine Coffee", exact: true })

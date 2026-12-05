@@ -13,7 +13,9 @@ export function PeriodSwitch({ choice }: { choice: PeriodChoice }) {
     <ToggleGroup
       type="single"
       variant="outline"
+      spacing={0}
       aria-label="Period"
+      className="bg-card shadow-xs"
       value={choice.selected}
       onValueChange={(value) => {
         // Clicking the selected period again clears the value: keep it.
@@ -24,7 +26,7 @@ export function PeriodSwitch({ choice }: { choice: PeriodChoice }) {
         <ToggleGroupItem
           key={option.id}
           value={option.id}
-          className="data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+          className="shadow-none group-data-[spacing=0]/toggle-group:px-3 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
         >
           {option.label}
         </ToggleGroupItem>

@@ -1,28 +1,33 @@
 import type { AttentionItem } from "@/server/projections/admin-overview";
+import { ATTENTION_COLUMNS } from "./attention-columns";
+import { InternalNote } from "./internal-note";
 import { LevelBadge } from "./level-badge";
+import { RowLink } from "./row-link";
 
 // One item: what happened, why it matters and what to do, with the brand's
-// internal note beside the suggestion where it bears on it (Decision 5).
-export function AttentionEntry({ item }: { item: AttentionItem }) {
+// internal note where it bears on the suggestion (Decision 5). The whole row
+// opens the item (Decision 17): a brand item from its title, and the item
+// about all brands from its suggestion, which names the data-issues log, so
+// the rail's "Data issues" stays the only link by that name.
+export function AttentionEntry({ item, href }: { item: AttentionItem; href: string }) {
+  const isBrandItem = item.brandSlug !== null;
   return (
-    <li className="flex flex-col gap-2 rounded-lg border bg-card p-4 sm:flex-row sm:gap-4">
-      <div className="w-28 shrink-0">
+    <li className={`${ATTENTION_COLUMNS} relative py-4 hover:bg-background`}>
+      <div className="pt-0.5">
         <LevelBadge level={item.level} />
       </div>
-      <div className="flex flex-col gap-1.5">
-        <p className="font-medium">{item.title}</p>
-        <p className="text-sm text-muted-foreground">{item.reason}</p>
-        <p className="text-sm">
-          <span className="font-medium">Suggested: </span>
-          {item.suggestion}
+      <div className="flex flex-col gap-1">
+        <p className="font-medium">
+          {isBrandItem ? <RowLink href={href}>{item.title}</RowLink> : item.title}
         </p>
-        {item.brandNote && (
-          <p className="rounded-md border border-dashed px-3 py-2 text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">Internal note: </span>
-            {item.brandNote}
-          </p>
-        )}
+        <p className="text-sm text-muted-foreground">{item.reason}</p>
       </div>
+      <p className="text-sm">
+        {/* The column heading shows "Suggested"; the label stays for screen readers. */}
+        <span className="sr-only">Suggested: </span>
+        {isBrandItem ? item.suggestion : <RowLink href={href} className="font-medium text-primary">{item.suggestion}</RowLink>}
+      </p>
+      {item.brandNote && <InternalNote note={item.brandNote} />}
     </li>
   );
 }
