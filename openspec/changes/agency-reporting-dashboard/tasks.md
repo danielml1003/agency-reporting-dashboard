@@ -77,7 +77,7 @@ Work on one feature branch per group, cut from `staging`. Commit after each task
 
 ## 9. Restyle
 
-Do this group before 8.3, because the recording shows the restyled app. It changes how the screens look, never what they say (design Decision 17). With no spec changes, the check for each task is the existing test suite passing unchanged, plus screenshots.
+Do this group before 8.3, because the recording shows the restyled app. It changes how the screens look, never what they say (design Decision 17). The check for each task is the existing test suite passing unchanged, plus screenshots; 9.3 and 9.5 also add the tests for the two links Decision 17 names.
 
 - [x] 9.1 **(needs you)** Choose the new visual direction with Impeccable's redesign flow, starting from a critique of the current admin overview and brand report, and record it as Impeccable's direction contract (`DESIGN.md` is written in 9.6, from the finished build); verify you approve the direction, and that the contract covers the palette, the type, the spacing, and how the attention levels, the corrected mark and the estimate bar look
 - [ ] 9.2 Put the direction's tokens in place: colours, type and spacing in `globals.css`, with the shadcn/ui components restyled to match; verify typecheck, lint, the unit tests and every end-to-end test pass unchanged, and that screenshots of sign-in, the admin overview and a brand report show the new tokens with no layout breaks at desktop sizes
