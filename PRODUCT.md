@@ -62,6 +62,7 @@ Every figure comes from one cleaned dataset and is computed from raw totals, nev
 
 - The app is unbranded. There is no agency name or logo, and none is to be invented; the neutral product name is "Agency reporting".
 - The three brand names are used as given in the data.
+- The look is the category standard, chosen in the task 9.1 direction round: a light, conventional reporting dashboard, executed at the craft level of Stripe Dashboard and Mercury. No borrowed visual world and no smuggled quirk.
 
 ## Evidence on Hand
 
