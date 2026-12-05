@@ -33,6 +33,27 @@ test("admin opens Peak's report", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Peak & Pine Coffee" })).toBeVisible();
 });
 
+test("Admin opens Peak's report: it offers a link back to the admin overview, on the period being read", async ({ page }) => {
+  await signInAs(page, "admin");
+  await page.goto("/brand/peak?period=since-start");
+  const link = page.getByRole("link", { name: "← Admin overview" });
+  await expect(link).toHaveAttribute("href", "/admin?period=since-start");
+  await link.click();
+  await expect(page).toHaveURL("/admin?period=since-start");
+  await expect(page.getByRole("heading", { name: "Admin overview", level: 1 })).toBeVisible();
+});
+
+test("A brand's own report has no admin link: peak receives no link to the admin overview", async ({ page }) => {
+  await signInAs(page, "peak");
+  const response = await page.goto("/brand/peak");
+  if (!response) throw new Error("No response for /brand/peak");
+  expect(response.status()).toBe(200);
+  await expect(page.getByRole("link", { name: "Admin overview" })).toHaveCount(0);
+  const body = await response.text();
+  expectNoMention(body, "Admin overview", "peak's own report");
+  expectNoMention(body, 'href="/admin', "peak's own report");
+});
+
 test("signed-in pages are never stored by shared caches", async ({ page }) => {
   await signInAs(page, "admin");
   for (const path of ["/admin", "/brand/nordwell"]) {

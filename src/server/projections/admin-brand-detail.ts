@@ -9,7 +9,7 @@ import { loadStoredReport, type StoredReport } from "@/server/db/stored-report";
 import { buildAdminOverview } from "./admin-overview";
 import type { AdminBrandCard } from "./brand-card";
 import { buildCampaignBreakdown, type CampaignBreakdownView } from "./campaign-breakdown";
-import type { PeriodChoice } from "./period-choice";
+import { adminOverviewHref, type PeriodChoice } from "./period-choice";
 import { INTERNAL_COLUMNS, REPORT_COLUMNS } from "./weekly-columns";
 import { buildWeeklyChart, type WeeklyChartView } from "./weekly-chart";
 import { buildWeeklyTable, type WeeklyTableView } from "./weekly-table";
@@ -52,7 +52,7 @@ export function buildAdminBrandDetail(
   return {
     card,
     internalNotes: brand.internalNotes,
-    overviewHref: `/admin?period=${period}`,
+    overviewHref: adminOverviewHref(period),
     periods: overview.periods,
     chart: buildWeeklyChart({ periodWeeks, allWeeks: brand.weeks, targetCents: brand.targetCostPerNewCustomerCents }),
     campaigns: buildCampaignBreakdown(brand, period),
