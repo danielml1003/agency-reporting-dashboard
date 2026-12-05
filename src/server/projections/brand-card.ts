@@ -25,6 +25,8 @@ export type AdminBrandCard = {
   status: BrandStatus;
   // The brand's own report, exactly as the brand sees it.
   reportHref: string;
+  // The admin detail, on the same period.
+  detailHref: string;
   figures: CardFigure[];
 };
 
@@ -41,6 +43,7 @@ export function buildBrandCard(brand: StoredBrand, context: CardContext): AdminB
     name: brand.name,
     status: highestLevel(context.attention, brand.slug) ?? "on-track",
     reportHref: `/brand/${brand.slug}`,
+    detailHref: `/admin/brands/${brand.slug}?period=${context.period}`,
     figures: [
       costCardFigure(brand, context.period),
       balanceFigure(budget),

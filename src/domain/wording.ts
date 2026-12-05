@@ -32,3 +32,13 @@ export function formatChange(fraction: number): string {
   if (percent === 0) return "unchanged";
   return `${fraction < 0 ? "down" : "up"} ${percent}%`;
 }
+
+// "12,345": a count, for display only.
+export function formatCount(value: number): string {
+  return value.toLocaleString("en-US");
+}
+
+// "1.23%": a fraction as a percentage with two decimals, for display only.
+export function formatPercent(fraction: number): string {
+  return `${(fraction * 100).toFixed(2)}%`;
+}

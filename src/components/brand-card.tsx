@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import type { AdminBrandCard } from "@/server/projections/admin-overview";
-import { CardFigureView } from "./card-figure-view";
+import { FigureList } from "./figure-list";
 import { LevelBadge } from "./level-badge";
 
 // Decision 10: one brand at a glance, with a link to the report it sees.
@@ -19,13 +19,12 @@ export function BrandCard({ card }: { card: AdminBrandCard }) {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <dl className="grid grid-cols-2 gap-4">
-          {card.figures.map((figure) => (
-            <CardFigureView key={figure.label} figure={figure} />
-          ))}
-        </dl>
+        <FigureList figures={card.figures} />
       </CardContent>
-      <CardFooter className="border-t py-3">
+      <CardFooter className="flex justify-between gap-3 border-t py-3">
+        <Link href={card.detailHref} className="text-sm font-medium underline-offset-4 hover:underline">
+          Details
+        </Link>
         <Link href={card.reportHref} className="text-sm underline-offset-4 hover:underline">
           Open {card.name}&apos;s report
         </Link>
