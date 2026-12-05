@@ -4,7 +4,7 @@ import { differingMeasures, measuresGap, sumMeasures } from "./measures";
 import { expectedBalanceCents, ledgerGapCents } from "./ledger";
 import { formatDollarRatio, formatDollars, formatWholeDollars, isSameAmount, toCents } from "./money";
 import type { Measures } from "./report-data";
-import { formatChange, formatCount, formatDaysLeft, formatDaysSoFar, formatPercent } from "./wording";
+import { formatChange, formatCount, formatDataIssueCount, formatDaysLeft, formatDaysSoFar, formatPercent } from "./wording";
 
 describe("money", () => {
   it("rounds dollars to whole cents once", () => {
@@ -85,5 +85,7 @@ describe("display formats", () => {
   it("formats counts and percentages for the weekly tables", () => {
     expect(formatCount(1_234_567)).toBe("1,234,567");
     expect(formatPercent(0.012345)).toBe("1.23%");
+    expect(formatDataIssueCount(9)).toBe("9 data issues found and fixed");
+    expect(formatDataIssueCount(1)).toBe("1 data issue found and fixed");
   });
 });

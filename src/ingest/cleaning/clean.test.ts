@@ -86,6 +86,13 @@ describe("cleanWorkbook", () => {
     expect(otherWeeks.every((candidate) => !candidate.notTracked)).toBe(true);
   });
 
+  it("Lumera's untracked week is explained: counting it as zero gives $57.97 since start, wrongly over the $55 target", () => {
+    expect(issue("tracking-gap:lumera:2026-45").evidence).toContain(
+      "Counting the week as zero new customers would give $57.97 per new customer since start instead of $53.08, " +
+        "which would wrongly put Lumera Skin over its $55.00 target.",
+    );
+  });
+
   it("Peak has no daily tab: recorded, with a data issue", () => {
     expect(brandData("peak").daily).toBeNull();
     expect(raw.brands.find((brand) => brand.slug === "peak")?.hasDailyData).toBe(false);

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AttentionList } from "@/components/attention-list";
 import { BrandCard } from "@/components/brand-card";
 import { PeriodSwitch } from "@/components/period-switch";
@@ -20,7 +21,12 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
           <h1 className="text-2xl font-semibold">Admin overview</h1>
           <p className="text-sm text-muted-foreground">Data up to {overview.dataEndsOn}</p>
         </div>
-        <SignOutButton />
+        <div className="flex items-center gap-4">
+          <Link href="/admin/data-issues" className="text-sm underline-offset-4 hover:underline">
+            Data issues
+          </Link>
+          <SignOutButton />
+        </div>
       </header>
       <AttentionList items={overview.attention} />
       <section aria-labelledby="brands-heading" className="flex flex-col gap-4">

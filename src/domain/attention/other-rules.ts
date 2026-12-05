@@ -1,5 +1,6 @@
 import { formatDayMonth } from "../calendar";
 import { formatDollarRatio, formatDollars } from "../money";
+import { formatDataIssueCount } from "../wording";
 import { isCampaignForReview } from "./campaign-review";
 import type { AttentionRule } from "./types";
 
@@ -64,7 +65,7 @@ export const dataIssuesRule: AttentionRule = {
             ruleId: DATA_ISSUES_RULE_ID,
             level: "data",
             brandSlug: null,
-            title: `${dataIssueCount} data issues found and fixed`,
+            title: formatDataIssueCount(dataIssueCount),
             reason: "Each source error in the workbook was fixed and logged, with its evidence.",
             suggestion: "Review the data-issues log.",
             brandNote: null,

@@ -42,3 +42,8 @@ export function formatCount(value: number): string {
 export function formatPercent(fraction: number): string {
   return `${(fraction * 100).toFixed(2)}%`;
 }
+
+// "9 data issues found and fixed": the attention item and the log's page say the same.
+export function formatDataIssueCount(count: number): string {
+  return `${count} data issue${count === 1 ? "" : "s"} found and fixed`;
+}
