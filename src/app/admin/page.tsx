@@ -1,4 +1,5 @@
 import { AttentionList } from "@/components/attention-list";
+import { BrandCard } from "@/components/brand-card";
 import { PeriodSwitch } from "@/components/period-switch";
 import { requireAdmin } from "@/server/auth/access";
 import { readSession } from "@/server/auth/session";
@@ -22,8 +23,18 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <SignOutButton />
       </header>
       <AttentionList items={overview.attention} />
-      <section aria-label="Brands" className="flex flex-col gap-4">
-        <PeriodSwitch choice={overview.periods} />
+      <section aria-labelledby="brands-heading" className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="brands-heading" className="text-lg font-semibold">
+            Brands
+          </h2>
+          <PeriodSwitch choice={overview.periods} />
+        </div>
+        <div className="grid gap-4 lg:grid-cols-3">
+          {overview.cards.map((card) => (
+            <BrandCard key={card.slug} card={card} />
+          ))}
+        </div>
       </section>
     </main>
   );

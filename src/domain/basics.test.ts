@@ -4,6 +4,7 @@ import { differingMeasures, measuresGap, sumMeasures } from "./measures";
 import { expectedBalanceCents, ledgerGapCents } from "./ledger";
 import { formatDollarRatio, formatDollars, formatWholeDollars, isSameAmount, toCents } from "./money";
 import type { Measures } from "./report-data";
+import { formatChange, formatDaysLeft, formatDaysSoFar } from "./wording";
 
 describe("money", () => {
   it("rounds dollars to whole cents once", () => {
@@ -70,5 +71,14 @@ describe("display formats", () => {
     expect(formatWholeDollars(680_208)).toBe("$6,802");
     expect(formatWholeDollars(-447_700)).toBe("-$4,477");
     expect(formatDollarRatio(0.6912)).toBe("$0.69");
+  });
+
+  it("words days left, the partial week and a change since start", () => {
+    expect(formatDaysLeft(3.24)).toBe("3.2 days");
+    expect(formatDaysLeft(24.4)).toBe("24 days");
+    expect(formatDaysSoFar(3)).toBe("3 days so far");
+    expect(formatChange(1.3)).toBe("up 130%");
+    expect(formatChange(-0.12)).toBe("down 12%");
+    expect(formatChange(-0.004)).toBe("unchanged");
   });
 });

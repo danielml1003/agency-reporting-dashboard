@@ -42,4 +42,53 @@ test.describe("admin overview", () => {
     const periods = page.getByRole("radiogroup", { name: "Period" });
     await expect(periods.getByRole("radio", { name: "Last 4 weeks" })).toHaveAttribute("aria-checked", "true");
   });
+
+  test("Nordwell's card on the default period: $31.86 against $45, about 24 days left and $556 profit per week", async ({
+    page,
+  }) => {
+    const nordwell = page.getByRole("region", { name: "Nordwell", exact: true });
+    await expect(nordwell).toContainText("Cost per new customer · Last 4 weeks$31.86");
+    await expect(nordwell).toContainText("Target $45.00");
+    await expect(nordwell).toContainText("$23,168.28");
+    await expect(nordwell).toContainText("About 24 days left, runs out Saturday 26 Dec");
+    await expect(nordwell).toContainText("Profit per week$556");
+  });
+
+  test("Peak's card shows the debt: on credit at about $1,155 a day, and $6,802 a week, up 130%", async ({ page }) => {
+    const peak = page.getByRole("region", { name: "Peak & Pine Coffee", exact: true });
+    await expect(peak).toContainText("-$4,477.00");
+    await expect(peak).toContainText("On credit: the debt grows by about $1,155 a day");
+    await expect(peak).not.toContainText("days left");
+    await expect(peak).toContainText("Spend per week$6,802");
+    await expect(peak).toContainText("up 130% since start");
+  });
+
+  test("Badges on 3 Dec: Peak critical, Lumera urgent and Nordwell review", async ({ page }) => {
+    const badge = (name: string) => page.getByRole("region", { name, exact: true }).locator("[data-slot=badge]");
+    await expect(badge("Peak & Pine Coffee")).toHaveText("Critical");
+    await expect(badge("Lumera Skin")).toHaveText("Urgent");
+    await expect(badge("Nordwell")).toHaveText("Review");
+  });
+
+  test("Switching to Since start: Nordwell shows $32.51, while the list and its $556 profit stay the same", async ({
+    page,
+  }) => {
+    const list = page.getByRole("region", { name: "Needs attention today" }).getByRole("listitem");
+    const onDefault = await list.allTextContents();
+    await page.getByRole("radiogroup", { name: "Period" }).getByRole("radio", { name: "Since start" }).click();
+    await expect(page).toHaveURL("/admin?period=since-start");
+    const nordwell = page.getByRole("region", { name: "Nordwell", exact: true });
+    await expect(nordwell).toContainText("Cost per new customer · Since start$32.51");
+    await expect(nordwell).toContainText("Profit per week$556");
+    await expect(list).toHaveText(onDefault);
+  });
+
+  test("Previewing Peak's report: the card links to the report Peak sees", async ({ page }) => {
+    await page
+      .getByRole("region", { name: "Peak & Pine Coffee", exact: true })
+      .getByRole("link", { name: "Open Peak & Pine Coffee's report" })
+      .click();
+    await expect(page).toHaveURL("/brand/peak");
+    await expect(page.getByRole("heading", { name: "Peak & Pine Coffee" })).toBeVisible();
+  });
 });
