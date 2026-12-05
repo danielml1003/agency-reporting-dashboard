@@ -68,12 +68,18 @@ The list SHALL include a data item for each week marked not tracked, and one dat
 - **THEN** it includes a data item for Lumera's week of 2 Nov (not tracked) and a data item saying 9 data issues were found and fixed
 
 ### Requirement: Each item explains itself and suggests an action
-Each item SHALL state the rule it met, the figures behind it, and a suggested action. Where a brand's internal note bears on the suggestion, the item SHALL show the note beside it.
+Each item SHALL state the rule it met, the figures behind it, and a suggested action. Where a brand's internal note bears on the suggestion, the item SHALL show the note beside it. When items of one brand that bear the same note sit next to each other in the list, the note SHALL show once, beside the last of them.
 
 #### Scenario: Peak's suggestion conflicts with the management note
 - **WHEN** the Peak cost item is shown
 - **THEN** it suggests stopping the spend increases and pulling back toward about $3,500 a week, because weeks 37 to 39 cost $35 to $41 per new customer at that spend
 - **AND** it shows the management note asking to scale the account beside the suggestion
+- **AND** Peak's balance item, just above it, does not repeat the note
+
+#### Scenario: A note shared by items that sit together shows once
+- **WHEN** two items of the same brand sit next to each other and both bear its note
+- **THEN** the note shows once, beside the later item
+- **AND** an item of that brand elsewhere in the list still shows it
 
 ### Requirement: Ranked by level
 The list SHALL be ordered critical, urgent, review, opportunity, data. Within a level, items SHALL follow the order of the rules above, then brand name.

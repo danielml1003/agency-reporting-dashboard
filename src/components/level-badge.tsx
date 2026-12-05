@@ -1,13 +1,14 @@
 import { Badge } from "@/components/ui/badge";
 import type { BrandStatus } from "@/server/projections/admin-overview";
 
+// The level colours are the task 9.1 tokens in globals.css, for admin pages only.
 const LEVEL_STYLES: Record<BrandStatus, { label: string; className: string }> = {
-  critical: { label: "Critical", className: "border-red-500/40 bg-red-500/15 text-red-300" },
-  urgent: { label: "Urgent", className: "border-orange-500/40 bg-orange-500/15 text-orange-300" },
-  review: { label: "Review", className: "border-amber-400/40 bg-amber-400/15 text-amber-200" },
-  opportunity: { label: "Opportunity", className: "border-emerald-500/40 bg-emerald-500/15 text-emerald-300" },
-  data: { label: "Data", className: "border-sky-500/40 bg-sky-500/15 text-sky-300" },
-  "on-track": { label: "On track", className: "border-border bg-muted text-muted-foreground" },
+  critical: { label: "Critical", className: "border-critical/20 bg-critical-soft text-critical" },
+  urgent: { label: "Urgent", className: "border-urgent/20 bg-urgent-soft text-urgent" },
+  review: { label: "Review", className: "border-review/20 bg-review-soft text-review" },
+  opportunity: { label: "Opportunity", className: "border-opportunity/20 bg-opportunity-soft text-opportunity" },
+  data: { label: "Data", className: "border-data/20 bg-data-soft text-data" },
+  "on-track": { label: "On track", className: "border-border bg-card text-muted-foreground" },
 };
 
 export function LevelBadge({ level }: { level: BrandStatus }) {

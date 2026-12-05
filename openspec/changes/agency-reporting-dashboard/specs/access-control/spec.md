@@ -19,6 +19,7 @@ A failed sign-in SHALL show the same message whether the account name or the pas
 #### Scenario: Wrong password
 - **WHEN** someone signs in as `peak` with a wrong password
 - **THEN** they see "Wrong account name or password" and stay signed out
+- **AND** the account name they typed stays filled in, and the password is cleared
 
 #### Scenario: Unknown account
 - **WHEN** someone signs in as an account name that does not exist
@@ -48,6 +49,11 @@ The admin account SHALL be able to open the admin overview, every brand detail, 
 #### Scenario: Admin opens Peak's report
 - **WHEN** the admin opens Peak's report
 - **THEN** the report is shown
+- **AND** it offers a link back to the admin overview
+
+#### Scenario: A brand's own report has no admin link
+- **WHEN** `peak` opens its own report
+- **THEN** there is no link to the admin overview
 
 ### Requirement: A brand account sees only its own brand
 A brand account SHALL be able to open only its own report. Any other brand's report and any admin page SHALL return a forbidden response with no report data.
