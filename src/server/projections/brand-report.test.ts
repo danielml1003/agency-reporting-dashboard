@@ -173,4 +173,38 @@ describe("buildBrandReport", () => {
       expect(Math.round(chart.points[11].costDollars ?? 0)).toBe(64);
     });
   });
+
+  describe("The untracked week is shown, estimated and never counted", () => {
+    it("Lumera week 45 in the table: not tracked, with its reason, its spend and fee, and no zero results", () => {
+      const { table } = report("lumera");
+      const week45 = table.rows.find((row) => row.key === "2026-45");
+      const cellOf = (label: string) => week45?.cells[table.columns.findIndex((column) => column.label === label)]?.text;
+      expect(week45?.weekLabel).toBe("Week of 2 Nov");
+      expect(week45?.marks).toEqual(["Not tracked"]);
+      expect(week45?.sentences).toEqual(["Orders weren't recorded after the checkout page change."]);
+      expect(cellOf("Spend")).toBe("$4,555");
+      expect(cellOf("Management fee")).toBe("$683");
+      expect(cellOf("Meta purchases")).toBe("137");
+      for (const result of ["Orders", "New customers", "Revenue", "CPA (all orders)", "Cost per new customer", "Average order value"]) {
+        expect(cellOf(result), result).toBe("–");
+      }
+    });
+
+    it("Lumera week 45 in the chart: a dashed bar labelled as an estimate at about $49 per new customer", () => {
+      const { chart } = report("lumera");
+      const week45 = chart.points.find((point) => point.weekLabel === "2 Nov");
+      expect(week45).toMatchObject({ costDollars: null, text: "Estimate: about $49 (not tracked)" });
+      expect(Math.round(week45?.estimateDollars ?? 0)).toBe(49);
+      expect(chart.notes).toContain(
+        "Week of 2 Nov: not tracked. The dashed bar is an estimate of about 93 new customers from its Meta purchases, " +
+          "at the rate of the brand's tracked weeks, or about $49 per new customer.",
+      );
+    });
+
+    it("the default Last 4 weeks does not include week 45, so no second figure appears", () => {
+      const [cost, , , newCustomers] = report("lumera").summary.figures;
+      expect(cost.details).toEqual(["Target $55.00"]);
+      expect(newCustomers.details).toEqual([]);
+    });
+  });
 });

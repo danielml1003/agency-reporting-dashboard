@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { signInAs } from "./accounts";
 
 const PEAK_BANNER =
@@ -114,5 +114,47 @@ test.describe("corrected weeks", () => {
       await expect(page.locator(`tr[data-week-note="2026-${weekNumber}"]`)).toHaveCount(0);
     }
     await expect(page.locator("tr[data-week]").filter({ hasText: "Corrected" })).toHaveCount(0);
+  });
+});
+
+test.describe("the untracked week", () => {
+  // The text of one cell, found by its column header.
+  async function cellText(page: Page, weekKey: string, column: string): Promise<string> {
+    const headers = await page.getByRole("region", { name: "Weeks" }).getByRole("columnheader").allTextContents();
+    const index = headers.indexOf(column);
+    expect(index, column).toBeGreaterThan(0);
+    return (await page.locator(`tr[data-week="${weekKey}"] td`).nth(index).textContent()) ?? "";
+  }
+
+  test("Lumera week 45 in the table and chart: not tracked and why, spend and fee shown, a dashed estimate at about $49", async ({
+    page,
+  }) => {
+    await signInAs(page, "lumera");
+    const week = page.locator('tr[data-week="2026-45"]');
+    await expect(week).toContainText("Week of 2 Nov");
+    await expect(week).toContainText("Not tracked");
+    await expect(page.locator('tr[data-week-note="2026-45"]')).toHaveText(
+      "Orders weren't recorded after the checkout page change.",
+    );
+    expect(await cellText(page, "2026-45", "Spend")).toBe("$4,555");
+    expect(await cellText(page, "2026-45", "Management fee")).toBe("$683");
+    expect(await cellText(page, "2026-45", "New customers")).toBe("–");
+    expect(await cellText(page, "2026-45", "Revenue")).toBe("–");
+
+    const chart = page.getByRole("figure", { name: "Cost per new customer by week" });
+    await expect(chart.locator("rect.estimate-bar")).toHaveCount(1);
+    await expect(chart.locator("rect.estimate-bar")).toHaveAttribute("stroke-dasharray", "5 4");
+    await expect(chart.locator("svg text").filter({ hasText: /^estimate$/ })).toHaveCount(1);
+    await expect(chart).toContainText("or about $49 per new customer.");
+  });
+
+  test("Lumera since start: $53.08 per new customer, with $52.72 including the week 45 estimate beside it", async ({ page }) => {
+    await signInAs(page, "lumera");
+    const summary = page.getByRole("region", { name: "Summary" });
+    await expect(summary).not.toContainText("including the week 45 estimate");
+    await page.getByRole("radio", { name: "Since start" }).click();
+    await expect(page).toHaveURL("/brand/lumera?period=since-start");
+    await expect(summary).toContainText("Cost per new customer$53.08Target $55.00$52.72 including the week 45 estimate");
+    await expect(summary).not.toContainText("$57.97");
   });
 });
