@@ -1,0 +1,24 @@
+name: Decode the workbook
+description: >
+  Writes data/weekly-and-daily-reports.xlsx from the WORKBOOK_XLSX_B64 secret
+  and checks it against data/weekly-and-daily-reports.xlsx.sha256. Every job
+  that seeds runs this first (design Decision 15).
+inputs:
+  workbook-base64:
+    description: The workbook, base64-encoded (the WORKBOOK_XLSX_B64 secret).
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Decode and check the workbook
+      shell: bash
+      working-directory: data
+      env:
+        WORKBOOK_XLSX_B64: ${{ inputs.workbook-base64 }}
+      run: |
+        if [ -z "$WORKBOOK_XLSX_B64" ]; then
+          echo "::error::The WORKBOOK_XLSX_B64 secret is not set (see data/README.md)."
+          exit 1
+        fi
+        printf '%s' "$WORKBOOK_XLSX_B64" | base64 --decode > weekly-and-daily-reports.xlsx
+        sha256sum --check --strict weekly-and-daily-reports.xlsx.sha256

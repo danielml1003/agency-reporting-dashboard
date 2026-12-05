@@ -13,6 +13,8 @@ Ground rules for this repository: a reporting dashboard for a marketing agency, 
   After the change is archived, the specs live in `openspec/specs/`.
 - The specs outrank memory and habit. If the code, a spec and the design disagree, stop and say so. Fix the plan first (`/opsx:update`), then the code.
 - The workbook `data/weekly-and-daily-reports.xlsx` is read-only. Nothing writes to it.
+- The workbook is never committed. The repo is public and the file holds internal notes, so git ignores it, and CI decodes it from a secret (design Decision 15).
+- Next.js 16 differs from older versions. Before writing Next.js code, read @AGENTS.md and the matching guide in `node_modules/next/dist/docs/`. `next dev` maintains `AGENTS.md`, so commit its changes as they appear. Treat upgrade reminders from `next dev` or `next build` as follow-ups to report, never as work inside a task.
 - The data ends Wednesday 2 Dec 2026, and "today" is Thursday 3 Dec 2026. The app takes that date from the data, never from the system clock.
 
 ## Check before answering
@@ -66,7 +68,8 @@ Each layer imports only from the layers listed in its row:
 | `src/server/db/` | Schema, migrations, queries | `domain` types |
 | `src/server/auth/` | Session, `requireAdmin`, `requireBrand` | `server/db` |
 | `src/server/projections/` | Admin view, brand view (allowlist) | `domain`, `server/db` |
-| `src/components/` | Shared UI; shadcn/ui copies in `ui/` | Projection types only |
+| `src/components/` | Shared UI; shadcn/ui copies in `ui/` | Projection types only, `lib` |
+| `src/lib/` | Small UI helpers, such as shadcn's `cn` | Nothing under `src/server/` |
 | `src/app/` | Pages (server components) and client components | `server/projections`, `server/auth`, `components` |
 
 - Everything under `src/server/` starts with `import "server-only"`.
@@ -109,7 +112,7 @@ Each layer imports only from the layers listed in its row:
 
 - One level of abstraction per function. Prefer early returns to `else` chains, and never nest ternaries.
 - One component per file. Components render: they receive computed values and never compute business figures.
-- A component's handlers and hooks count toward its lines. Move any logic longer than a few lines into a named function.
+- A component's handlers and hooks count toward its lines. Move any logic longer than a few lines into a named function in a `.ts` file. Lint gives every function in a `.tsx` file the 120-line component limit, so helpers there would escape the 40-line limit.
 - Split by responsibility, not by line count alone.
 
 ### Naming

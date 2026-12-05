@@ -248,7 +248,7 @@ The app is built with Next.js (TypeScript throughout) and hosted on Vercel.
 | `daily` | Date, campaign and the daily measures |
 | `data_issues` | Issue, evidence, fix, whether the brand sees it, and the original values shown in a "corrected" mark |
 
-**How data gets in.** Only the TypeScript clean/seed script writes data. It reads the workbook (kept in the repo as the seed source), applies the fixes from Decision 2, and upserts rows, so running it twice gives the same result.
+**How data gets in.** Only the TypeScript clean/seed script writes data. It reads the workbook from `data/`, where git ignores it (see Decision 15 for how CI gets it), applies the fixes from Decision 2, and upserts rows, so running it twice gives the same result. The seed grows in two steps: from the start it reads the Brands tab and creates the brands and the four accounts, so sign-in works before the weekly data is loaded (see the build order under Risks); the weekly, daily and data-issue load is added later. Every environment that seeds therefore needs the workbook from the first deploy on.
 
 **Why a database when the data is fixed:** it gives the accounts a real home now, and it's the store that future writes (uploads, settings, notes) will need.
 
@@ -319,7 +319,7 @@ feature branch --PR--> staging --PR--> main
 3. Lint.
 4. Unit tests (Vitest).
 5. Start a throwaway Postgres service container.
-6. Run the migrations and the seed against it.
+6. Run the migrations and the seed against it. The workbook isn't in the repo (see "The workbook" below), so the job first decodes it from its secret into `data/`.
 7. Build the app.
 8. End-to-end tests (Playwright) against that build.
 
@@ -331,12 +331,20 @@ feature branch --PR--> staging --PR--> main
 
 Vercel's automatic Git deploys are turned off, so no deploy can skip the tests.
 
-**Secrets** live in GitHub and Vercel secrets and are never committed: the production and staging database URLs, the session signing secret, the account passwords, the Vercel token and the Neon API key.
+**Secrets** live in GitHub and Vercel secrets and are never committed: the production and staging database URLs, the session signing secret, the account passwords, the Vercel token, the Neon API key and the workbook.
+
+**The workbook stays out of the repo.** The repository is public, and the workbook holds internal notes such as "Do not mention to the brand that we keep spending on credit."
+
+- Locally it sits in `data/`, which git ignores.
+- In CI it is stored as the base64 secret `WORKBOOK_XLSX_B64`. The file is 34.8 KB, which fits under the 48 KB secret limit once encoded.
+- Every job that seeds first decodes the secret into `data/` and checks the file's SHA-256 against the expected value.
 
 **No Docker images.** Docker is used only for the Postgres container in CI.
 
 *Alternatives considered:*
 
+- **Commit the workbook.** Simplest, but it publishes the data and the internal notes.
+- **Make the repository private.** On a free GitHub plan the branch ruleset is no longer enforced on private repositories, and reviewers would need to be added to see the code.
 - **`main` only, with a preview per branch** (the earlier plan). Fewer moving parts, but no shared, stable place to check a release before it reaches production.
 - **Vercel custom environments for staging.** They need a paid Vercel plan; a preview deploy behind a fixed link does the same job here.
 - **Vercel auto-deploy, with tests reported alongside.** A failing test wouldn't block a deploy.

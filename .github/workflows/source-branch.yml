@@ -1,0 +1,30 @@
+name: Source branch
+
+# Design Decision 15: a change reaches `main` only through `staging`. This
+# check fails any pull request into `main` whose source isn't this
+# repository's own `staging` branch, so a fork's branch named `staging`
+# fails too. The ruleset makes it a required check on `main` (task 3.8).
+# `edited` covers a pull request retargeted to `main` from another base.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  source-branch:
+    name: source-branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require staging as the source branch
+        run: |
+          if [ "$HEAD_REPOSITORY" != "$GITHUB_REPOSITORY" ] || [ "$HEAD_BRANCH" != staging ]; then
+            echo "::error::Pull requests into main must come from this repository's staging branch, not $HEAD_REPOSITORY:$HEAD_BRANCH."
+            exit 1
+          fi
+          echo "The source is staging."
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}

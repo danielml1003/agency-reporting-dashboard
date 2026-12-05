@@ -1,0 +1,32 @@
+name: Preview cleanup
+
+# Decision 15: deleting a feature branch deletes the Neon branch behind its
+# preview (pipeline.yml's preview job creates it). GitHub runs `delete`
+# workflows from the default branch, so this file takes effect once it is on
+# `staging`. Deleting a branch that never had a preview changes nothing.
+on:
+  delete:
+
+permissions:
+  contents: read
+
+jobs:
+  delete-preview-database:
+    name: delete the preview database
+    if: github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The preview job's group for the deleted branch: a preview still being
+    # deployed finishes before its database is deleted.
+    concurrency:
+      group: preview-refs/heads/${{ github.event.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Delete the Neon branch
+        run: bash .github/scripts/neon-branch.sh delete "preview/$DELETED_BRANCH"
+        env:
+          DELETED_BRANCH: ${{ github.event.ref }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ secrets.NEON_PROJECT_ID }}
