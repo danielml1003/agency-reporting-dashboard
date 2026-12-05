@@ -159,8 +159,11 @@
   a {
     text-underline-offset: 3px;
   }
-  /* No lone word on a paragraph's last line, and headings broken evenly. */
-  p {
+  /* No lone word on the last line of running text (a figure's details and a
+     data issue's fields are dd), and headings broken evenly. */
+  p,
+  dd,
+  figcaption {
     text-wrap: pretty;
   }
   h1,

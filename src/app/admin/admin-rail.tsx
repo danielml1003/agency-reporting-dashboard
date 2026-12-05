@@ -10,7 +10,8 @@ const PLACES: { place: AdminPlace; href: string; label: string }[] = [
 
 // The admin side rail of the task 9.1 direction: the product name, the two
 // admin pages, and Sign out at the foot. The labels are the pages' own titles.
-export function AdminRail({ current }: { current: AdminPlace }) {
+// A brand's detail marks no place: it is reached from the overview.
+export function AdminRail({ current }: { current?: AdminPlace }) {
   return (
     <aside className="sticky top-0 flex h-screen w-58 shrink-0 flex-col border-r bg-card px-3 py-5">
       <p className="px-2.5 pb-6 text-sm font-bold">Agency reporting</p>

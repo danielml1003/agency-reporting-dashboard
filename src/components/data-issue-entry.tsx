@@ -11,8 +11,8 @@ export function DataIssueEntryView({ entry, number }: { entry: DataIssueEntry; n
     { term: "Changes what the brand was told", detail: entry.changesWhatBrandWasTold },
   ];
   return (
-    <article aria-labelledby={`issue-${entry.key}`} data-issue={entry.key} className="flex flex-col gap-3 rounded-lg border bg-card p-4">
-      <h2 id={`issue-${entry.key}`} className="font-medium">
+    <article aria-labelledby={`issue-${entry.key}`} data-issue={entry.key} className="flex flex-col gap-3 rounded-lg border bg-card p-5 shadow-xs">
+      <h2 id={`issue-${entry.key}`} className="text-section">
         {number}. {entry.issue}
       </h2>
       <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[14rem_1fr]">
