@@ -29,6 +29,13 @@ test("wrong password: peak sees the generic message and stays signed out", async
   await expectSignedOut(page);
 });
 
+test("wrong password: peak's account name stays filled in and the password is cleared", async ({ page }) => {
+  await signIn(page, "peak", "not-the-password");
+  await expectSignedOut(page);
+  await expect(page.getByLabel("Account name")).toHaveValue("peak");
+  await expect(page.getByLabel("Password")).toHaveValue("");
+});
+
 test("unknown account: the same message, and still signed out", async ({ page }) => {
   await signIn(page, "nobody", passwordOf("peak"));
   await expectSignedOut(page);

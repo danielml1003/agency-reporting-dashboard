@@ -14,7 +14,7 @@ export function CampaignRow({ row }: { row: CampaignRowView }) {
         </span>
       </TableCell>
       {figures.map((figure, index) => (
-        <TableCell key={`${row.campaign}-${index}`} className="text-right tabular-nums">
+        <TableCell key={`${row.campaign}-${index}`} className="text-right">
           {figure}
         </TableCell>
       ))}

@@ -14,6 +14,16 @@ test.describe("data-issues page", () => {
     await expect(page.getByRole("article")).toHaveCount(9);
   });
 
+  test("The current workbook's log: the four fixes that changed what the brand was told are marked, the rest are not", async ({
+    page,
+  }) => {
+    await page.goto("/admin/data-issues");
+    const marks = page.getByRole("article").locator("[data-slot=badge]");
+    await expect(marks).toHaveText(["Yes", "Yes", "Yes", "Yes"]);
+    await expect(page.locator('[data-issue="total-rows"] [data-slot=badge]')).toHaveText("Yes");
+    await expect(page.locator('[data-issue="text-dates:peak"] [data-slot=badge]')).toHaveCount(0);
+  });
+
   test("Lumera's untracked week is explained: counting it as zero gives $57.97 and wrongly puts Lumera over its $55 target", async ({
     page,
   }) => {

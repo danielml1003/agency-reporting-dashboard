@@ -54,6 +54,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Agent tooling, not app code: Impeccable's bundled browser scripts.
+    ".claude/**",
   ]),
 ]);
 

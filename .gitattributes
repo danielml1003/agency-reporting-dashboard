@@ -1,6 +1,9 @@
 # Keep LF line endings in the repo so Windows and the Linux CI see the same files
 * text=auto eol=lf
 
+# Windows batch files keep CRLF: cmd.exe can miss goto labels in LF files
+*.cmd text eol=crlf
+
 # Binary files
 *.xlsx binary
 *.pdf binary

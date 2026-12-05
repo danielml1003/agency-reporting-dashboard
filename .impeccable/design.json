@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:00:00Z",
+  "title": "Design System: Agency reporting",
+  "extensions": {
+    "colorMeta": {
+      "background": { "role": "neutral", "displayName": "Slate Paper", "canonical": "#f8fafc", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f8fafc"] },
+      "foreground": { "role": "neutral", "displayName": "Ink Slate", "canonical": "#0f172a", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f8fafc"] },
+      "card": { "role": "neutral", "displayName": "White Panel", "canonical": "#ffffff", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#94a3b8", "#e2e8f0", "#ffffff"] },
+      "primary": { "role": "primary", "displayName": "Ledger Blue", "canonical": "#2563eb", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#60a5fa", "#bfdbfe", "#eff6ff"] },
+      "primary-foreground": { "role": "neutral", "displayName": "On Blue", "canonical": "#ffffff" },
+      "primary-hover": { "role": "primary", "displayName": "Pressed Ledger Blue", "canonical": "#1d4ed8", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#60a5fa", "#bfdbfe", "#eff6ff"] },
+      "muted": { "role": "neutral", "displayName": "Muted Fill", "canonical": "#f1f5f9", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f1f5f9"] },
+      "muted-foreground": { "role": "neutral", "displayName": "Quiet Slate", "canonical": "#64748b", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f8fafc"] },
+      "subtle-foreground": { "role": "neutral", "displayName": "Subtle Slate", "canonical": "#475569", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f8fafc"] },
+      "border": { "role": "neutral", "displayName": "Hairline Slate", "canonical": "#e2e8f0" },
+      "input": { "role": "neutral", "displayName": "Control Slate", "canonical": "#cbd5e1" },
+      "field-border": { "role": "neutral", "displayName": "Field Edge", "canonical": "#8492a6" },
+      "ring": { "role": "primary", "displayName": "Focus Blue", "canonical": "#2563eb" },
+      "selection": { "role": "primary", "displayName": "Selection Blue", "canonical": "#dbeafe" },
+      "destructive": { "role": "error", "displayName": "Error Red", "canonical": "#dc2626" },
+      "critical": { "role": "status", "displayName": "Critical", "canonical": "#b91c1c", "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#f87171", "#fecaca", "#fef2f2"] },
+      "critical-soft": { "role": "status", "displayName": "Critical Tint", "canonical": "#fef2f2" },
+      "urgent": { "role": "status", "displayName": "Urgent", "canonical": "#c2410c", "tonalRamp": ["#431407", "#7c2d12", "#9a3412", "#c2410c", "#ea580c", "#fb923c", "#fed7aa", "#fff7ed"] },
+      "urgent-soft": { "role": "status", "displayName": "Urgent Tint", "canonical": "#fff7ed" },
+      "review": { "role": "status", "displayName": "Review", "canonical": "#a16207", "tonalRamp": ["#422006", "#713f12", "#854d0e", "#a16207", "#ca8a04", "#facc15", "#fef08a", "#fefce8"] },
+      "review-soft": { "role": "status", "displayName": "Review Tint", "canonical": "#fefce8" },
+      "opportunity": { "role": "status", "displayName": "Opportunity", "canonical": "#15803d", "tonalRamp": ["#052e16", "#14532d", "#166534", "#15803d", "#16a34a", "#4ade80", "#bbf7d0", "#f0fdf4"] },
+      "opportunity-soft": { "role": "status", "displayName": "Opportunity Tint", "canonical": "#f0fdf4" },
+      "data": { "role": "status", "displayName": "Data", "canonical": "#475569", "tonalRamp": ["#020617", "#0f172a", "#1e293b", "#334155", "#475569", "#64748b", "#cbd5e1", "#f1f5f9"] },
+      "data-soft": { "role": "status", "displayName": "Data Tint", "canonical": "#f1f5f9" },
+      "caution": { "role": "status", "displayName": "Caution Amber", "canonical": "#b45309", "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#fbbf24", "#fde68a", "#fffbeb"] },
+      "caution-soft": { "role": "status", "displayName": "Caution Tint", "canonical": "#fffbeb" },
+      "corrected": { "role": "status", "displayName": "Correction Blue", "canonical": "#1d4ed8", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#1d4ed8", "#2563eb", "#60a5fa", "#bfdbfe", "#eff6ff"] },
+      "corrected-soft": { "role": "status", "displayName": "Correction Tint", "canonical": "#eff6ff" },
+      "chart-bar": { "role": "chart", "displayName": "Soft Bar Blue", "canonical": "#5291f7", "tonalRamp": ["#172554", "#1e3a8a", "#1e40af", "#2563eb", "#5291f7", "#93c5fd", "#bfdbfe", "#eff6ff"] },
+      "chart-bar-partial": { "role": "chart", "displayName": "Partial Bar Blue", "canonical": "#bfdbfe" },
+      "chart-target": { "role": "chart", "displayName": "Target Ink", "canonical": "#0f172a" },
+      "chart-estimate": { "role": "chart", "displayName": "Estimate Slate", "canonical": "#64748b" }
+    },
+    "typographyMeta": {
+      "title": { "displayName": "Title", "purpose": "One per page, the page's h1." },
+      "section": { "displayName": "Section", "purpose": "Panel and section headings, brand-card names, the product name on sign-in." },
+      "figure": { "displayName": "Figure", "purpose": "Headline figures on brand cards, the period summary and the brand detail." },
+      "body": { "displayName": "Body", "purpose": "Running text, attention items, links, buttons, banner text (Tailwind text-sm)." },
+      "table": { "displayName": "Table", "purpose": "Every table body." },
+      "label": { "displayName": "Label", "purpose": "Column headings, figure labels and details, pills, chart captions and ticks, \"(report said …)\"." }
+    },
+    "shadows": [
+      { "name": "panel-whisper", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "Panels, cards, outline buttons, inputs, the period switch (Tailwind shadow-xs)." },
+      { "name": "floating", "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)", "purpose": "The chart tooltip only (Tailwind shadow-md)." }
+    ],
+    "motion": [
+      { "name": "state-transition", "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Tailwind's default transition on buttons, toggles, inputs and table rows; colour and background changes only." },
+      { "name": "press-nudge", "value": "translateY(1px)", "purpose": "Buttons move down 1px while pressed." },
+      { "name": "chart-static", "value": "none", "purpose": "Chart bars do not animate." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "attention-stack (container)", "value": "48rem" },
+      { "name": "lg", "value": "64rem" }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--ring); outline-offset: 2px",
+      "rowVariant": "2px inset ring on a stretched link's row overlay",
+      "scrollRegionVariant": "outline drawn on the weekly table's panel when its scroll area has focus"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action, used for Sign in.",
+      "html": "<button class=\"ds-btn-primary\">Sign in</button>",
+      "css": ".ds-btn-primary { font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 0.4rem; background: var(--primary, #2563eb); color: var(--primary-foreground, #ffffff); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), transform 150ms; } .ds-btn-primary:hover { background: var(--primary-hover, #1d4ed8); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on white, used for Sign out.",
+      "html": "<button class=\"ds-btn-outline\">Sign out</button>",
+      "css": ".ds-btn-outline { font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; height: 36px; padding: 0 12px; border: 1px solid var(--input, #cbd5e1); border-radius: 0.4rem; background: var(--card, #ffffff); color: var(--foreground, #0f172a); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-outline:hover { background: var(--muted, #f1f5f9); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid var(--ring, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A labelled text field on a white card, with a 3:1 edge.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Account name</span><input class=\"ds-input\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-field-label { font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #0f172a); } .ds-input { height: 36px; padding: 4px 12px; font: 400 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #0f172a); background: var(--card, #ffffff); border: 1px solid var(--field-border, #8492a6); border-radius: 0.4rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); caret-color: var(--primary, #2563eb); transition: border-color 150ms; } .ds-input:focus-visible { border-color: var(--ring, #2563eb); outline: 2px solid var(--ring, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Admin Rail",
+      "kind": "nav",
+      "refersTo": "rail-link",
+      "description": "The admin pages' side rail: product name, two places, the current one in blue.",
+      "html": "<nav class=\"ds-rail\"><p class=\"ds-rail-name\">Agency reporting</p><a class=\"ds-rail-link\" aria-current=\"page\" href=\"#\">Admin overview</a><a class=\"ds-rail-link\" href=\"#\">Data issues</a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 2px; width: 232px; padding: 20px 12px; background: var(--card, #ffffff); border-right: 1px solid var(--border, #e2e8f0); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-rail-name { margin: 0; padding: 0 10px 24px; font: 700 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #0f172a); } .ds-rail-link { padding: 8px 10px; border-radius: 0.4rem; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--subtle-foreground, #475569); text-decoration: none; } .ds-rail-link:hover { background: var(--muted, #f1f5f9); color: var(--foreground, #0f172a); } .ds-rail-link[aria-current=page] { background: rgb(37 99 235 / 0.08); color: var(--primary, #2563eb); font-weight: 600; } .ds-rail-link:focus-visible { outline: 2px solid var(--ring, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Level Pills",
+      "kind": "chip",
+      "refersTo": "pill-critical",
+      "description": "The five admin attention levels and On track, each a tinted pill carrying its word.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-pill-critical\">Critical</span><span class=\"ds-pill ds-pill-urgent\">Urgent</span><span class=\"ds-pill ds-pill-review\">Review</span><span class=\"ds-pill ds-pill-opportunity\">Opportunity</span><span class=\"ds-pill ds-pill-data\">Data</span><span class=\"ds-pill ds-pill-ontrack\">On track</span></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 8px; } .ds-pill { display: inline-flex; align-items: center; height: 20px; padding: 2px 8px; border-radius: 9999px; border: 1px solid; font: 500 0.75rem/1rem Inter, ui-sans-serif, system-ui, sans-serif; white-space: nowrap; } .ds-pill-critical { color: var(--critical, #b91c1c); background: var(--critical-soft, #fef2f2); border-color: rgb(185 28 28 / 0.2); } .ds-pill-urgent { color: var(--urgent, #c2410c); background: var(--urgent-soft, #fff7ed); border-color: rgb(194 65 12 / 0.2); } .ds-pill-review { color: var(--review, #a16207); background: var(--review-soft, #fefce8); border-color: rgb(161 98 7 / 0.2); } .ds-pill-opportunity { color: var(--opportunity, #15803d); background: var(--opportunity-soft, #f0fdf4); border-color: rgb(21 128 61 / 0.2); } .ds-pill-data { color: var(--data, #475569); background: var(--data-soft, #f1f5f9); border-color: rgb(71 85 105 / 0.2); } .ds-pill-ontrack { color: var(--muted-foreground, #64748b); background: var(--card, #ffffff); border-color: var(--border, #e2e8f0); }"
+    },
+    {
+      "name": "Period Switch",
+      "kind": "custom",
+      "refersTo": "period-switch-option",
+      "description": "Segmented control for the period; the selected option fills blue.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Period\"><button class=\"ds-seg-opt\">This week so far</button><button class=\"ds-seg-opt\">Last week</button><button class=\"ds-seg-opt\" aria-pressed=\"true\">Last 4 weeks</button><button class=\"ds-seg-opt\">Since start</button></div>",
+      "css": ".ds-seg { display: inline-flex; flex-wrap: wrap; border-radius: 0.4rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); background: var(--card, #ffffff); } .ds-seg-opt { height: 32px; padding: 0 12px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #0f172a); background: var(--card, #ffffff); border: 1px solid var(--input, #cbd5e1); margin-left: -1px; cursor: pointer; transition: background-color 150ms; } .ds-seg-opt:first-child { margin-left: 0; border-radius: 0.4rem 0 0 0.4rem; } .ds-seg-opt:last-child { border-radius: 0 0.4rem 0.4rem 0; } .ds-seg-opt:hover { background: var(--muted, #f1f5f9); } .ds-seg-opt[aria-pressed=true] { background: var(--primary, #2563eb); color: var(--primary-foreground, #ffffff); } .ds-seg-opt:focus-visible { position: relative; outline: 2px solid var(--ring, #2563eb); outline-offset: 2px; }"
+    },
+    {
+      "name": "Brand Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One brand at a glance: name and status, headline figures, two links in a slate footer.",
+      "html": "<section class=\"ds-card\"><header class=\"ds-card-head\"><h3 class=\"ds-card-title\">Brand name</h3><span class=\"ds-card-pill\">On track</span></header><dl class=\"ds-card-figs\"><div><dt>Balance</dt><dd class=\"ds-fig\">$1,234.56</dd><dd class=\"ds-fig-note\">About 12 days left</dd></div><div><dt>Cost per new customer</dt><dd class=\"ds-fig\">$12.34</dd><dd class=\"ds-fig-note\">Target $12.00</dd></div></dl><footer class=\"ds-card-foot\"><a href=\"#\">Details</a><a href=\"#\">Open the report</a></footer></section>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 20px; padding-top: 20px; background: var(--card, #ffffff); border: 1px solid var(--border, #e2e8f0); border-radius: 0.5rem; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); overflow: hidden; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #0f172a); font-variant-numeric: tabular-nums; } .ds-card-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 20px; } .ds-card-title { margin: 0; font: 600 0.9375rem/1.375rem Inter, ui-sans-serif, system-ui, sans-serif; } .ds-card-pill { height: 20px; padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--border, #e2e8f0); font: 500 0.75rem/1rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--muted-foreground, #64748b); } .ds-card-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; padding: 0 20px; } .ds-card-figs dt { font: 400 0.75rem/1rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--muted-foreground, #64748b); } .ds-card-figs dd { margin: 0; } .ds-fig { font: 700 1.5rem/2rem Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; } .ds-fig-note { font: 400 0.75rem/1rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--muted-foreground, #64748b); } .ds-card-foot { display: flex; justify-content: space-between; padding: 12px 20px; background: var(--background, #f8fafc); border-top: 1px solid var(--border, #e2e8f0); } .ds-card-foot a { font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--primary, #2563eb); text-decoration: none; text-underline-offset: 4px; } .ds-card-foot a:hover { text-decoration: underline; } .ds-card-foot a:focus-visible { outline: 2px solid var(--ring, #2563eb); outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Attention Row",
+      "kind": "custom",
+      "refersTo": "pill-critical",
+      "description": "One item in the ranked attention list: level, item with reason and internal note, suggestion, chevron; the whole row is a link.",
+      "html": "<div class=\"ds-att\"><div class=\"ds-att-row\"><span class=\"ds-att-pill\">Urgent</span><div class=\"ds-att-item\"><a class=\"ds-att-link\" href=\"#\">Brand name: item title</a><p class=\"ds-att-reason\">Why this item is on the list, with its figure of $1,234.56.</p><p class=\"ds-att-note\"><strong>Internal note: </strong>An internal note about the brand.</p></div><p class=\"ds-att-sugg\">The suggested next step.</p><svg class=\"ds-att-chev\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></div></div>",
+      "css": ".ds-att { background: var(--card, #ffffff); border: 1px solid var(--border, #e2e8f0); border-radius: 0.5rem; overflow: hidden; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #0f172a); } .ds-att-row { position: relative; display: grid; grid-template-columns: 6.5rem minmax(16rem, 3fr) minmax(0, 2fr); column-gap: 24px; padding: 12px 48px 12px 20px; transition: background-color 150ms; } .ds-att-row:hover { background: var(--background, #f8fafc); } .ds-att-pill { align-self: start; margin-top: 2px; width: fit-content; height: 20px; padding: 2px 8px; border-radius: 9999px; border: 1px solid rgb(194 65 12 / 0.2); background: var(--urgent-soft, #fff7ed); color: var(--urgent, #c2410c); font: 500 0.75rem/1rem Inter, ui-sans-serif, system-ui, sans-serif; } .ds-att-item { display: flex; flex-direction: column; gap: 4px; } .ds-att-link { font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: inherit; text-decoration: none; text-underline-offset: 4px; } .ds-att-link::after { content: \"\"; position: absolute; inset: 0; } .ds-att-row:hover .ds-att-link { text-decoration: underline; } .ds-att-link:focus-visible { outline: none; } .ds-att-link:focus-visible::after { box-shadow: inset 0 0 0 2px var(--ring, #2563eb); } .ds-att-reason, .ds-att-sugg { margin: 0; font: 400 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; } .ds-att-reason { color: var(--muted-foreground, #64748b); } .ds-att-note { margin: 4px 0 0; max-width: 65ch; padding: 8px 12px; border-radius: 0.4rem; background: var(--muted, #f1f5f9); color: var(--subtle-foreground, #475569); font: 400 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; } .ds-att-note strong { font-weight: 500; color: var(--foreground, #0f172a); } .ds-att-chev { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--muted-foreground, #64748b); pointer-events: none; } .ds-att-row:hover .ds-att-chev { color: var(--foreground, #0f172a); }"
+    },
+    {
+      "name": "Corrected Week Row",
+      "kind": "custom",
+      "refersTo": "corrected-cell",
+      "description": "A weekly-table row for a corrected week: Corrected pill, tinted changed cells with the old figure beneath, and the explaining sentence.",
+      "html": "<table class=\"ds-wt\"><thead><tr><th>Week</th><th class=\"ds-num\">Spend</th><th class=\"ds-num\">New customers</th></tr></thead><tbody><tr class=\"ds-wt-keep\"><th scope=\"row\"><span class=\"ds-wt-week\">Week of 1 Jan</span><span class=\"ds-wt-mark\">Corrected</span></th><td class=\"ds-num ds-wt-fixed\">$1,234<span class=\"ds-wt-said\">(report said $1,111)</span></td><td class=\"ds-num\">56</td></tr><tr><td colspan=\"3\" class=\"ds-wt-why\">Why this week's figures differ from the report.</td></tr></tbody></table>",
+      "css": ".ds-wt { width: 100%; border-collapse: collapse; background: var(--card, #ffffff); font: 400 0.8125rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #0f172a); font-variant-numeric: tabular-nums; } .ds-wt thead th { height: 36px; padding: 0 12px; text-align: left; font: 500 0.75rem/1rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--muted-foreground, #64748b); border-bottom: 1px solid var(--border, #e2e8f0); } .ds-wt th:first-child, .ds-wt td:first-child { padding-left: 20px; } .ds-wt tbody th { height: 44px; padding: 10px 12px; text-align: left; font-weight: 400; vertical-align: top; } .ds-wt td { padding: 10px 12px; vertical-align: top; } .ds-num { text-align: right !important; } .ds-wt-week { display: block; font-weight: 500; } .ds-wt-mark { display: inline-flex; margin-top: 4px; height: 20px; padding: 2px 8px; border-radius: 9999px; border: 1px solid rgb(29 78 216 / 0.2); background: var(--corrected-soft, #eff6ff); color: var(--corrected, #1d4ed8); font: 500 0.75rem/1rem Inter, ui-sans-serif, system-ui, sans-serif; } .ds-wt-fixed { background: var(--corrected-soft, #eff6ff); } .ds-wt-said { display: block; font-size: 0.75rem; line-height: 1rem; color: var(--subtle-foreground, #475569); } .ds-wt-why { padding: 0 12px 12px 20px; color: var(--subtle-foreground, #475569); border-bottom: 1px solid var(--border, #e2e8f0); }"
+    },
+    {
+      "name": "Budget Banner (caution)",
+      "kind": "custom",
+      "refersTo": "budget-banner-caution",
+      "description": "The brand report's opening sentence; amber only when the balance is low or negative.",
+      "html": "<section class=\"ds-banner\" aria-label=\"Budget\"><p>Your balance is $1,234: about 3 days of budget left at your recent spend.</p></section>",
+      "css": ".ds-banner { padding: 16px 20px; border-radius: 0.5rem; border: 1px solid rgb(180 83 9 / 0.3); background: var(--caution-soft, #fffbeb); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-banner p { margin: 0; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, sans-serif; color: var(--foreground, #0f172a); font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Ledger",
+    "overview": "A light reporting dashboard in the category's familiar shape, held to the precision of Stripe Dashboard and Mercury. A slate-50 ground carries white panels with a hairline slate border and an 8px corner; text is near-black slate; one blue does every interactive job: links, the selected period, the current place in the rail, the primary button and the focus ring. Nothing is decorative. Every colour beyond slate and that blue is a word with a meaning: an attention level, a caution, a correction, a chart role.\n\nThe density is that of a working tool read at a desk: 14px body, 13px tables with 44px rows, figures set large (24px/700) only where a number is the point. Inter with tabular figures everywhere, so columns of money line up in tables, cards and running text alike. The admin pages carry a white side rail and the five attention levels; the brand pages drop both and stay calm, with slate, the blue, the corrected tint and a single amber.\n\nThe system is light only and desktop only (Decision 17). The restyle changes how things look, never what they say: wording, marks and badge levels come from the projections, and the system dresses them without rewriting them.",
+    "keyCharacteristics": [
+      "Slate-50 ground, white bordered panels, 8px radius, one barely-there shadow (shadow-xs).",
+      "One blue accent for links, selection, current place and focus; never as decoration.",
+      "Tinted pills with dark text for every status; the pill always carries its word.",
+      "Inter, tabular figures on the body, a five-step named type scale.",
+      "One 2px solid blue focus outline, offset 2px.",
+      "Admin pages show alarm colours; brand pages never do."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "Blue means \"you can act here\" or \"this is selected\". It is never a decorative fill, and no second accent hue exists.", "section": "colors" },
+      { "name": "The Calm Brand Rule", "body": "Brand pages never show critical, urgent, review, opportunity or data colours. A brand page holds slate, the blue, Correction Blue and Caution Amber, nothing else.", "section": "colors" },
+      { "name": "The Word Carries It Rule", "body": "Colour is never the only signal. Every level, mark and state is a pill or line with its word in it; the tint only reinforces.", "section": "colors" },
+      { "name": "The 4.5 Floor Rule", "body": "Every text-on-fill pair in the system is at least 4.5:1. Non-text edges that alone define a shape (field borders, bar edges, the estimate outline) hold 3:1.", "section": "colors" },
+      { "name": "The Named Scale Rule", "body": "Text sizes come from the five named steps plus Tailwind's text-sm for body. The scale lives in the @theme block of globals.css, and TYPE_SCALE in src/lib/utils.ts must list the same names so the class merger treats them as sizes.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Figures are tabular everywhere, not only in tables. Negative money takes a true minus sign.", "section": "typography" },
+      { "name": "The Border-First Rule", "body": "A panel is defined by its 1px hairline border and white fill; the shadow is never the thing that separates it. Internal notes and the brands-tab note are the exception: muted fill, no border, no shadow, so they read as set apart from the report.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build every surface from slate neutrals plus Ledger Blue; reserve blue for links, selection, current place and focus.",
+      "Do put every panel on White Panel with a 1px Hairline Slate border, an 8px radius, 20px padding and shadow-xs.",
+      "Do use the one focus treatment: a 2px solid Ledger Blue outline offset 2px (an inset 2px ring where a stretched link outlines a whole row).",
+      "Do give every status a pill with its word: tinted fill, dark matching text, 20% border.",
+      "Do keep every text pair at 4.5:1 or above; put secondary text that sits on a tint in Subtle Slate, not Quiet Slate.",
+      "Do take sizes from the named scale (title, section, figure, table, label) and keep TYPE_SCALE in src/lib/utils.ts in step with globals.css.",
+      "Do set figures tabular and right-aligned in tables.",
+      "Do use placeholders such as \"$1,234.56\" or \"Brand name\" in any mock or example."
+    ],
+    "donts": [
+      "Don't show critical, urgent, review, opportunity or data colours on a brand page; a brand page's only warm colour is Caution Amber.",
+      "Don't let colour be the only signal for a level, mark or state.",
+      "Don't add a second accent hue or use blue as decoration.",
+      "Don't add a dark theme: the dark variant is tied to a `.dark` class that nothing sets, and the page declares `color-scheme: light` (Decision 17).",
+      "Don't design for phones; the app is desktop only (Decision 17).",
+      "Don't put Quiet Slate text on the Muted Fill; it falls to 4.34:1.",
+      "Don't use dashes for anything but the target line and the estimate outline, and never draw an estimate as a filled bar (Decision 8).",
+      "Don't change wording, marks or levels while restyling; the system dresses what the projections say (Decision 17)."
+    ]
+  }
+}

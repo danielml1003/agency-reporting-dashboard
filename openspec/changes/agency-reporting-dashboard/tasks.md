@@ -72,8 +72,20 @@ Work on one feature branch per group, cut from `staging`. Commit after each task
 
 - [x] 8.1 Release through staging: merge the last group into `staging`, check the staging link, then open and merge the `staging` → `main` pull request; verify the pipeline deploys production, and on the live link sign in as each account and confirm the 3 Dec attention list, the three brand banners and the 403 on another brand's page
 - [x] 8.2 Write the one-page write-up (findings, what was built, what's next) from the data-issues log and the design decisions, with the live link and the four sign-ins; verify it fits on one page and every figure in it matches the live app
-- [ ] 8.3 **(needs you)** Record the 3-5 minute English screen recording on the live link, opening the app shortly before to wake the database; verify the length and that it shows both views
+- [ ] 8.3 **(needs you)** After group 9's restyle is live, record the 3-5 minute English screen recording on the live link, opening the app shortly before to wake the database; verify the length and that it shows both views
 - [ ] 8.4 Export the AI conversations for the submission; verify each file opens and covers planning through build
+
+## 9. Restyle
+
+Do this group before 8.3, because the recording shows the restyled app. It changes how the screens look, never what they say (design Decision 17). The check for each task is the existing test suite passing unchanged, plus screenshots; 9.3 and 9.5 also add the tests for the two links Decision 17 names.
+
+- [x] 9.1 **(needs you)** Choose the new visual direction with Impeccable's redesign flow, starting from a critique of the current admin overview and brand report, and record it as Impeccable's direction contract (`DESIGN.md` is written in 9.6, from the finished build); verify you approve the direction, and that the contract covers the palette, the type, the spacing, and how the attention levels, the corrected mark and the estimate bar look
+- [x] 9.2 Put the direction's tokens in place: colours, type and spacing in `globals.css`, with the shadcn/ui components restyled to match; verify typecheck, lint, the unit tests and every end-to-end test pass unchanged, and that screenshots of sign-in, the admin overview and a brand report show the new tokens with no layout breaks at desktop sizes
+- [x] 9.3 Restyle the sign-in page and the admin overview: the attention list, with each item opening its brand's detail on the selected period and the data item opening the data-issues page (Decision 17), the brand cards and the period switch; verify every existing end-to-end test passes unchanged, a new Playwright test proves "An item opens its brand", the attention list is still the first content, and Impeccable's checks flag nothing in the changed files
+- [x] 9.4 Restyle the admin brand detail and data-issues pages, and the shared weekly table and chart; verify every end-to-end test passes unchanged, and that screenshots show Peak's detail, Nordwell's corrected weeks and Lumera's estimate bar in the new style
+- [x] 9.5 Restyle the brand report: the banner in its three states, the summary, the chart and the table, plus the "← Admin overview" link for an admin (Decision 17); verify every existing end-to-end test passes unchanged, including the raw-response leak checks, new Playwright tests prove the admin's link and that `peak` sees none, and take screenshots of all three brands' reports
+- [x] 9.6 Review the finished restyle with Impeccable's finish review, critique and audit on every page at desktop size, including contrast and keyboard focus, fix what they find, then have Impeccable's documenter write `DESIGN.md` from the finished build; verify the scores and the fixes, that `DESIGN.md` covers the palette, the type, the spacing, and how the attention levels, the corrected mark and the estimate bar look, and that typecheck, lint, unit and end-to-end tests pass
+- [x] 9.7 Release the restyle: merge group 9 into `staging`, check the staging link, then release `staging` to `main`; verify the live link shows the new style and passes 8.1's live check again
 
 ## Workflow follow-up
 

@@ -5,16 +5,18 @@ import { CampaignRow } from "./campaign-row";
 const HEADINGS = ["Spend", "New customers", "Cost per new customer", "Revenue per $1"];
 
 // The admin-overview spec: each campaign's results, or why there are none.
+// divide-y draws one rule between the heading, the table and each note,
+// whichever of them a brand has.
 export function CampaignBreakdown({ breakdown }: { breakdown: CampaignBreakdownView }) {
   return (
-    <section aria-labelledby="campaigns-heading" className="flex flex-col gap-3">
-      <h2 id="campaigns-heading" className="text-lg font-semibold">
+    <section aria-labelledby="campaigns-heading" className="divide-y overflow-hidden rounded-lg border bg-card shadow-xs">
+      <h2 id="campaigns-heading" className="px-5 py-3.5 text-section">
         Campaigns · {breakdown.periodLabel}
       </h2>
       {breakdown.rows && (
         <Table>
           <TableHeader>
-            <TableRow>
+            <TableRow className="hover:bg-transparent">
               <TableHead>Campaign</TableHead>
               {HEADINGS.map((heading) => (
                 <TableHead key={heading} className="text-right">
@@ -31,7 +33,7 @@ export function CampaignBreakdown({ breakdown }: { breakdown: CampaignBreakdownV
         </Table>
       )}
       {breakdown.notes.map((note) => (
-        <p key={note} className="text-sm text-muted-foreground">
+        <p key={note} className="px-5 py-3 text-sm text-muted-foreground">
           {note}
         </p>
       ))}

@@ -64,6 +64,29 @@ test.describe("summary, table and chart", () => {
     await expect(headers.filter({ hasText: /^(Agency costs|Profit|Comment)$/ })).toHaveCount(0);
     await expect(page.getByRole("figure", { name: "Cost per new customer by week" })).toContainText("Target $40.00");
   });
+
+  test("Nordwell's table scrolls from the keyboard: its scroll area is a focusable Weeks region, and each week heads its row", async ({
+    page,
+  }) => {
+    await signInAs(page, "nordwell");
+    const scrollArea = page.locator("[data-slot=table-container]");
+    await expect(scrollArea).toHaveRole("region");
+    await expect(scrollArea).toHaveAccessibleName("Weeks");
+    await expect(page.getByRole("rowheader", { name: /^Week of 9 Nov/ })).toBeVisible();
+    await scrollArea.focus();
+    await expect(scrollArea).toBeFocused();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    await expect.poll(() => scrollArea.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  });
+
+  test("the chart is named for screen readers: the keyboard-operable chart reads as Cost per new customer by week", async ({
+    page,
+  }) => {
+    await signInAs(page, "nordwell");
+    const chart = page.getByRole("figure", { name: "Cost per new customer by week" }).getByRole("application");
+    await expect(chart).toHaveAccessibleName("Cost per new customer by week");
+  });
 });
 
 test.describe("corrected weeks", () => {
@@ -123,7 +146,8 @@ test.describe("the untracked week", () => {
     const headers = await page.getByRole("region", { name: "Weeks" }).getByRole("columnheader").allTextContents();
     const index = headers.indexOf(column);
     expect(index, column).toBeGreaterThan(0);
-    return (await page.locator(`tr[data-week="${weekKey}"] td`).nth(index).textContent()) ?? "";
+    // The week heads its row (a th), so cells line up with headers counting it.
+    return (await page.locator(`tr[data-week="${weekKey}"] > :is(th, td)`).nth(index).textContent()) ?? "";
   }
 
   test("Lumera week 45 in the table and chart: not tracked and why, spend and fee shown, a dashed estimate at about $49", async ({

@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadWorkbookData, type WorkbookData } from "@/test/workbook-data";
-import { buildAdminOverview, type AdminBrandCard, type AdminOverview } from "./admin-overview";
+import { buildAdminOverview, withEachNoteOnce, type AdminBrandCard, type AdminOverview } from "./admin-overview";
 
 describe("buildAdminOverview", () => {
   let workbook: WorkbookData;
@@ -17,6 +17,30 @@ describe("buildAdminOverview", () => {
       { level: "critical", brandSlug: "peak" },
     ]);
     expect(overview.attention).toHaveLength(7);
+  });
+
+  it("Peak's suggestion conflicts with the management note: the note sits beside the cost suggestion, once", () => {
+    // Compared as booleans: a failure must never print the internal note (CI logs are public).
+    const peak = workbook.storedReport.brands.find((brand) => brand.slug === "peak");
+    const [balance, cost] = overview.attention;
+    expect([balance.ruleId, balance.brandSlug, cost.ruleId, cost.brandSlug]).toEqual([
+      "balance-at-or-below-zero",
+      "peak",
+      "cost-far-over-target",
+      "peak",
+    ]);
+    expect(cost.brandNote !== null && cost.brandNote === peak?.internalNotes, "the cost item carries Peak's note").toBe(true);
+    expect(balance.brandNote === null, "the balance item does not repeat it").toBe(true);
+  });
+
+  it("A note shared by items that sit together shows once: beside the later item, and an item elsewhere still shows it", () => {
+    const item = (brandSlug: string | null, brandNote: string | null) =>
+      ({ ruleId: "rule", level: "critical", brandSlug, title: "t", reason: "r", suggestion: "s", brandNote }) as const;
+    const notes = withEachNoteOnce([item("a", "A"), item("a", "A"), item("b", "B"), item(null, null), item("a", "A")]);
+    expect(notes.map((candidate) => candidate.brandNote)).toEqual([null, "A", "B", null, "A"]);
+    // A following item of the same brand without the note never takes it away.
+    const kept = withEachNoteOnce([item("a", "A"), item("a", null), item("b", "B"), item("b", "B"), item("b", null)]);
+    expect(kept.map((candidate) => candidate.brandNote)).toEqual(["A", null, null, "B", null]);
   });
 
   it("the overview says the data ends Wednesday 2 Dec 2026", () => {

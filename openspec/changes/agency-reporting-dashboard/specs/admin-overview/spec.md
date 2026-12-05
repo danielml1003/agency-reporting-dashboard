@@ -7,11 +7,16 @@ Gives the agency team a morning view that shows within a minute how each brand i
 ## ADDED Requirements
 
 ### Requirement: The needs-attention list comes first
-The admin overview SHALL show the ranked needs-attention list as its first content, above the brand cards.
+The admin overview SHALL show the ranked needs-attention list as its first content, above the brand cards. Each item SHALL open its brand's detail on the selected period, and the data item SHALL open the data-issues page.
 
 #### Scenario: Opening the overview on 3 Dec
 - **WHEN** the admin opens the overview
 - **THEN** the first content is the needs-attention list, starting with Peak's two critical items
+
+#### Scenario: An item opens its brand
+- **WHEN** the admin opens Peak's critical balance item on the Since start period
+- **THEN** Peak's detail opens on Since start
+- **AND** the data item opens the data-issues page
 
 ### Requirement: One card per brand
 The overview SHALL show one card for each brand with: a status badge, cost per new customer for the selected period against target with its trend and this week's figure, the balance with days of budget left, spend per week with its change since start, and profit per week.
@@ -51,6 +56,10 @@ For each brand, the admin SHALL be able to open a detail view with a weekly tabl
 #### Scenario: Corrections and the estimate appear in the admin detail too
 - **WHEN** the admin opens Nordwell's or Lumera's detail
 - **THEN** Nordwell weeks 44 and 47 carry their "corrected" marks, and Lumera week 45 shows "not tracked" with its dashed estimate bar
+
+#### Scenario: The chart is against target
+- **WHEN** the admin opens Nordwell's detail on Last 4 weeks, where every week is under its $45 target
+- **THEN** the chart still shows the $45 target line
 
 ### Requirement: Campaign breakdown where daily data exists
 The brand detail SHALL show a campaign breakdown for brands with daily data. For a brand without daily data, it SHALL say that no daily data was provided.

@@ -19,6 +19,15 @@ test.describe("admin overview", () => {
     await expect(items.nth(1)).toContainText("Peak & Pine Coffee: cost per new customer $61.35 against a $40.00 target");
   });
 
+  test("Peak's suggestion conflicts with the management note: the note shows once, beside the cost suggestion", async ({
+    page,
+  }) => {
+    // Counted, never read: a failure must not print the internal note (CI logs are public).
+    const items = page.getByRole("region", { name: "Needs attention today" }).getByRole("listitem");
+    await expect(items.nth(0).getByText("Internal note:")).toHaveCount(0);
+    await expect(items.nth(1).getByText("Internal note:")).toHaveCount(1);
+  });
+
   test("A period switch: Last 4 weeks by default, and the choice is kept in the URL", async ({ page }) => {
     const periods = page.getByRole("radiogroup", { name: "Period" });
     await expect(periods.getByRole("radio")).toHaveText(["This week so far", "Last week", "Last 4 weeks", "Since start"]);
@@ -81,6 +90,22 @@ test.describe("admin overview", () => {
     await expect(nordwell).toContainText("Cost per new customer · Since start$32.51");
     await expect(nordwell).toContainText("Profit per week$556");
     await expect(list).toHaveText(onDefault);
+  });
+
+  test("An item opens its brand: on Since start, Peak's critical balance item opens Peak's detail on Since start, and the data item opens the data-issues page", async ({
+    page,
+  }) => {
+    await page.getByRole("radiogroup", { name: "Period" }).getByRole("radio", { name: "Since start" }).click();
+    await expect(page).toHaveURL("/admin?period=since-start");
+    const items = page.getByRole("region", { name: "Needs attention today" }).getByRole("listitem");
+
+    await items.filter({ hasText: "Peak & Pine Coffee: balance −$4,477.00" }).getByRole("link").click();
+    await expect(page).toHaveURL("/admin/brands/peak?period=since-start");
+    await expect(page.getByRole("radio", { name: "Since start" })).toHaveAttribute("aria-checked", "true");
+
+    await page.goBack();
+    await items.filter({ hasText: "9 data issues found and fixed" }).getByRole("link").click();
+    await expect(page).toHaveURL("/admin/data-issues");
   });
 
   test("Previewing Peak's report: the card links to the report Peak sees", async ({ page }) => {

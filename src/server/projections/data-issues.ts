@@ -18,6 +18,8 @@ export type DataIssueEntry = {
   fix: string;
   // "Yes" when the fix changes what the brand was previously sent.
   changesWhatBrandWasTold: string;
+  // The same answer, for the page to mark the entries that changed it.
+  hasChangedWhatBrandWasTold: boolean;
 };
 
 export type DataIssuesView = {
@@ -47,6 +49,7 @@ function toEntry(issue: DataIssue, brandNames: ReadonlyMap<string, string>): Dat
     evidence: issue.evidence,
     fix: issue.fix,
     changesWhatBrandWasTold: issue.changesWhatBrandWasTold ? "Yes" : "No",
+    hasChangedWhatBrandWasTold: issue.changesWhatBrandWasTold,
   };
 }
 
