@@ -73,7 +73,7 @@ Work on one feature branch per group, cut from `staging`. Commit after each task
 - [x] 8.1 Release through staging: merge the last group into `staging`, check the staging link, then open and merge the `staging` → `main` pull request; verify the pipeline deploys production, and on the live link sign in as each account and confirm the 3 Dec attention list, the three brand banners and the 403 on another brand's page
 - [x] 8.2 Write the one-page write-up (findings, what was built, what's next) from the data-issues log and the design decisions, with the live link and the four sign-ins; verify it fits on one page and every figure in it matches the live app
 - [x] 8.3 **(needs you)** After group 9's restyle is live, record the 3-5 minute English screen recording on the live link, opening the app shortly before to wake the database; verify the length and that it shows both views
-- [ ] 8.4 Export the AI conversations for the submission; verify each file opens and covers planning through build
+- [x] 8.4 Export the AI conversations for the submission; verify each file opens and covers planning through build
 
 ## 9. Restyle
 
