@@ -6,10 +6,13 @@ export const metadata: Metadata = { title: "Sign in · Agency reporting" };
 
 export default function LoginPage() {
   return (
-    <main className="flex flex-1 items-center justify-center p-6">
+    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
+      <p className="text-section font-bold">Agency reporting</p>
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Sign in</CardTitle>
+          <CardTitle>
+            <h1 className="text-title">Sign in</h1>
+          </CardTitle>
           <CardDescription>Use the account name and password you were given.</CardDescription>
         </CardHeader>
         <CardContent>

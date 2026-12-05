@@ -17,3 +17,9 @@ export type PeriodChoice = {
 export function periodChoice(selected: PeriodId): PeriodChoice {
   return { selected, options: PERIOD_IDS.map((id) => ({ id, label: PERIOD_LABELS[id] })) };
 }
+
+// Where an admin goes back to the overview from a brand's detail or its
+// report, on the period being read (Decision 17).
+export function adminOverviewHref(period: PeriodId): string {
+  return `/admin?period=${period}`;
+}

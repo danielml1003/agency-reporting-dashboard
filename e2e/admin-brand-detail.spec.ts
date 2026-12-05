@@ -55,6 +55,13 @@ test.describe("admin brand detail", () => {
     await expect(page.getByRole("figure")).toContainText("* Week of 30 Nov: 3 days so far.");
   });
 
+  test("The chart is against target: Nordwell's $45 target line shows when every week of the last 4 is under it", async ({
+    page,
+  }) => {
+    await page.goto("/admin/brands/nordwell");
+    await expect(page.getByRole("figure")).toContainText("Target $45.00");
+  });
+
   test("the card's Details link opens the brand detail on the same period", async ({ page }) => {
     await page.goto("/admin?period=since-start");
     await page.getByRole("region", { name: "Nordwell", exact: true }).getByRole("link", { name: "Details" }).click();
@@ -81,6 +88,17 @@ test.describe("admin brand detail", () => {
     await expect(video).toContainText("$0.69");
     await expect(campaigns.locator('tr[data-campaign="Prospecting | UGC"]')).not.toContainText("Review");
     await expect(campaigns.locator("[data-slot=badge]")).toHaveCount(1);
+  });
+
+  test("Nordwell's campaigns sit above its weekly table, in the section the period switch heads", async ({ page }) => {
+    await page.goto("/admin/brands/nordwell");
+    const periodSection = page.locator("section[aria-labelledby=weeks-heading]");
+    const campaigns = periodSection.getByRole("region", { name: "Campaigns · Last 4 weeks" });
+    // The weekly table's scroll area is the region; the campaigns table has none.
+    const table = periodSection.locator("[data-slot=table-container][role=region]");
+    const campaignsTop = (await campaigns.boundingBox())?.y ?? Number.POSITIVE_INFINITY;
+    const tableTop = (await table.boundingBox())?.y ?? Number.NEGATIVE_INFINITY;
+    expect(campaignsTop).toBeLessThan(tableTop);
   });
 
   test("Peak has no breakdown: it says no daily data was provided for Peak", async ({ page }) => {

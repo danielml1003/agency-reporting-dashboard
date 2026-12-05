@@ -23,6 +23,14 @@ describe("buildDataIssuesView", () => {
     expect(entry("text-money:lumera").weeks).toBe("Weeks 39 and 41");
   });
 
+  it("The current workbook's log: the entries marked as changing what the brand was told are exactly the Yes entries", () => {
+    for (const candidate of view.entries) {
+      expect(candidate.hasChangedWhatBrandWasTold, candidate.key).toBe(candidate.changesWhatBrandWasTold === "Yes");
+    }
+    expect(entry("total-rows").hasChangedWhatBrandWasTold).toBe(true);
+    expect(entry("text-dates:peak").hasChangedWhatBrandWasTold).toBe(false);
+  });
+
   it("Lumera's untracked week is explained: counting it as zero gives $57.97 and wrongly puts Lumera over its $55 target", () => {
     const lumera = entry("tracking-gap:lumera:2026-45");
     expect(lumera).toMatchObject({ brand: "Lumera Skin", weeks: "Week 45", changesWhatBrandWasTold: "Yes" });
