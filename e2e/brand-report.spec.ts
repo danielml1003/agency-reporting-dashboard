@@ -65,3 +65,54 @@ test.describe("summary, table and chart", () => {
     await expect(page.getByRole("figure", { name: "Cost per new customer by week" })).toContainText("Target $40.00");
   });
 });
+
+test.describe("corrected weeks", () => {
+  test("Nordwell week 47: the week of 16 Nov is corrected to $6,117 and 197, beside what the report said, with why", async ({
+    page,
+  }) => {
+    await signInAs(page, "nordwell");
+    const week = page.locator('tr[data-week="2026-47"]');
+    await expect(week).toContainText("Week of 16 Nov");
+    await expect(week).toContainText("Corrected");
+    await expect(week.getByRole("cell").filter({ hasText: "(report said $5,195)" })).toContainText("$6,117");
+    await expect(week.getByRole("cell").filter({ hasText: "(report said 167)" })).toContainText("197");
+    await expect(page.locator('tr[data-week-note="2026-47"]')).toHaveText(
+      "Sunday 22 Nov was left out of this week's report. Your balance already included it.",
+    );
+  });
+
+  test("Nordwell week 44: the week of 26 Oct is corrected to 198 new customers and $15,003 revenue", async ({ page }) => {
+    await signInAs(page, "nordwell");
+    const week = page.locator('tr[data-week="2026-44"]');
+    await expect(week).toContainText("Week of 26 Oct");
+    await expect(week).toContainText("Corrected");
+    await expect(week.getByRole("cell").filter({ hasText: "(report said 189)" })).toContainText("198");
+    await expect(week.getByRole("cell").filter({ hasText: "(report said $14,328)" })).toContainText("$15,003");
+    await expect(page.locator('tr[data-week-note="2026-44"]')).toBeVisible();
+  });
+
+  test("only the weeks whose figures changed are marked: Nordwell 44 and 47, none for Peak", async ({ page }) => {
+    await signInAs(page, "nordwell");
+    const corrected = page.locator("tr[data-week]").filter({ hasText: "Corrected" });
+    await expect(corrected).toHaveCount(2);
+    await expect(corrected.nth(0)).toHaveAttribute("data-week", "2026-44");
+    await expect(corrected.nth(1)).toHaveAttribute("data-week", "2026-47");
+
+    await page.getByRole("button", { name: "Sign out" }).click();
+    await signInAs(page, "peak");
+    await expect(page.locator("tr[data-week]")).toHaveCount(13);
+    await expect(page.locator("tr[data-week]").filter({ hasText: "Corrected" })).toHaveCount(0);
+  });
+
+  test("No mark where the brand was told the right figures: Lumera weeks 39 and 41", async ({ page }) => {
+    await signInAs(page, "lumera");
+    for (const weekNumber of [39, 41]) {
+      const week = page.locator(`tr[data-week="2026-${weekNumber}"]`);
+      await expect(week).toBeVisible();
+      await expect(week).not.toContainText("Corrected");
+      await expect(week).not.toContainText("report said");
+      await expect(page.locator(`tr[data-week-note="2026-${weekNumber}"]`)).toHaveCount(0);
+    }
+    await expect(page.locator("tr[data-week]").filter({ hasText: "Corrected" })).toHaveCount(0);
+  });
+});
