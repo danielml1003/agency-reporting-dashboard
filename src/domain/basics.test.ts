@@ -19,7 +19,14 @@ describe("money", () => {
 
   it("formats cents as dollars", () => {
     expect(formatDollars(1_500_325)).toBe("$15,003.25");
-    expect(formatDollars(-447_700)).toBe("-$4,477.00");
+    expect(formatDollars(-447_700)).toBe("−$4,477.00");
+  });
+
+  it("writes negative money with the minus sign the specs use, and no sign on an amount that rounds to zero", () => {
+    expect(formatDollars(-447_700).codePointAt(0)).toBe(0x2212);
+    expect(formatWholeDollars(-447_700).codePointAt(0)).toBe(0x2212);
+    expect(formatDollars(-0.4)).toBe("$0.00");
+    expect(formatWholeDollars(-40)).toBe("$0");
   });
 });
 
@@ -69,7 +76,7 @@ describe("ledger", () => {
 describe("display formats", () => {
   it("rounds to whole dollars and formats a ratio per $1", () => {
     expect(formatWholeDollars(680_208)).toBe("$6,802");
-    expect(formatWholeDollars(-447_700)).toBe("-$4,477");
+    expect(formatWholeDollars(-447_700)).toBe("−$4,477");
     expect(formatDollarRatio(0.6912)).toBe("$0.69");
   });
 

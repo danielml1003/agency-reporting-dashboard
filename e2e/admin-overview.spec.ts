@@ -14,7 +14,7 @@ test.describe("admin overview", () => {
     const items = firstContent.getByRole("listitem");
     await expect(items).toHaveCount(7);
     await expect(items.nth(0)).toContainText("Critical");
-    await expect(items.nth(0)).toContainText("Peak & Pine Coffee: balance -$4,477.00");
+    await expect(items.nth(0)).toContainText("Peak & Pine Coffee: balance −$4,477.00");
     await expect(items.nth(1)).toContainText("Critical");
     await expect(items.nth(1)).toContainText("Peak & Pine Coffee: cost per new customer $61.35 against a $40.00 target");
   });
@@ -56,7 +56,7 @@ test.describe("admin overview", () => {
 
   test("Peak's card shows the debt: on credit at about $1,155 a day, and $6,802 a week, up 130%", async ({ page }) => {
     const peak = page.getByRole("region", { name: "Peak & Pine Coffee", exact: true });
-    await expect(peak).toContainText("-$4,477.00");
+    await expect(peak).toContainText("−$4,477.00");
     await expect(peak).toContainText("On credit: the debt grows by about $1,155 a day");
     await expect(peak).not.toContainText("days left");
     await expect(peak).toContainText("Spend per week$6,802");

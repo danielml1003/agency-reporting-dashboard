@@ -46,6 +46,13 @@ export function fieldColumn(label: string, field: ReportedField, format: (value:
   return { label, text: ({ week }) => format(week[field]), reported: { field, format } };
 }
 
+// Decision 8: an untracked week's results were never recorded, so its cells
+// show no value rather than a zero that reads as a real figure.
+export function resultColumn(label: string, field: ReportedField, format: (value: number) => string): WeeklyColumn {
+  const column = fieldColumn(label, field, format);
+  return { ...column, text: (row) => (row.week.notTracked ? NO_VALUE : column.text(row)) };
+}
+
 export function ratioColumn(
   label: string,
   pick: (ratios: Ratios) => number | null,

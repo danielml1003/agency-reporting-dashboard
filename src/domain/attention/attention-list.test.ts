@@ -38,7 +38,7 @@ describe("buildAttentionList", () => {
 
   it("The list on 3 Dec: the seven items in order", () => {
     expect(list.map(({ level, brandSlug, title }) => ({ level, brandSlug, title }))).toEqual([
-      { level: "critical", brandSlug: "peak", title: "Peak & Pine Coffee: balance -$4,477.00" },
+      { level: "critical", brandSlug: "peak", title: "Peak & Pine Coffee: balance −$4,477.00" },
       {
         level: "critical",
         brandSlug: "peak",

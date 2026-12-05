@@ -70,7 +70,7 @@ describe("buildAdminOverview", () => {
     const peak = card(overview, "peak");
     expect(figure(peak, "Balance")).toEqual({
       label: "Balance",
-      value: "-$4,477.00",
+      value: "−$4,477.00",
       details: ["On credit: the debt grows by about $1,155 a day"],
     });
     expect(figure(peak, "Spend per week")).toEqual({

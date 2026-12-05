@@ -74,8 +74,12 @@ function chartNote(week: ChartWeek, allWeeks: readonly ChartWeek[]): string | nu
   if (!week.notTracked) return null;
   const estimate = estimateUntrackedWeek(week, allWeeks);
   if (!estimate) return `${weekOf}: not tracked, and there is no estimate for it.`;
+  const cost =
+    estimate.costPerNewCustomerCents === null
+      ? ""
+      : `, or about ${formatWholeDollars(estimate.costPerNewCustomerCents)} per new customer`;
   return (
     `${weekOf}: not tracked. The dashed bar is an estimate of about ${Math.round(estimate.newCustomers)} new customers ` +
-    "from its Meta purchases, at the rate of the brand's tracked weeks."
+    `from its Meta purchases, at the rate of the brand's tracked weeks${cost}.`
   );
 }
