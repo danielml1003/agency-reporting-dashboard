@@ -54,7 +54,7 @@ Work on one feature branch per group, cut from `staging`. Commit after each task
 
 ## 6. Admin overview
 
-- [ ] 6.1 Build the server-only admin projection and the `/admin` page: the needs-attention list first, and a period switch kept in the URL that defaults to Last 4 weeks; verify with Playwright that the list is the first content and starts with Peak's two critical items
+- [x] 6.1 Build the server-only admin projection and the `/admin` page: the needs-attention list first, and a period switch kept in the URL that defaults to Last 4 weeks; verify with Playwright that the list is the first content and starts with Peak's two critical items
 - [ ] 6.2 Build the brand cards: status badge, cost per new customer against target with trend and this week's figure, balance with days left or on credit, spend per week with change, profit per week, and a link to the brand's own report; verify with Playwright Nordwell's $31.86 and $556, Peak's on-credit line and $6,802 up 130%, badges critical, urgent and review, and that Since start shows Nordwell at $32.51 while the list and profit stay the same
 - [ ] 6.3 Build the shared weekly chart (target reference line, dashed estimate bar) and the admin brand detail page with the full weekly table, internal notes, corrected marks and the "3 days so far" label; verify with Playwright that Peak's detail shows agency costs and the Brands-tab note, Nordwell weeks 44 and 47 are marked corrected, and Lumera week 45 shows "not tracked" with an estimate bar
 - [ ] 6.4 Add the campaign breakdown to the brand detail, with the no-daily-data message for Peak and the "daily data starts 26 Oct" note on Since start; verify with Playwright that Nordwell's "Prospecting | Video" is marked for review and Peak shows the message
