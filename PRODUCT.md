@@ -55,7 +55,7 @@ Every figure comes from one cleaned dataset and is computed from raw totals, nev
   - Next.js 16 App Router with server components, deployed on Vercel.
   - Tailwind CSS v4, with shadcn/ui components copied into `src/components/ui/`, and Recharts for charts.
   - The repo's CLAUDE.md sets the code size limits; for example, a component has at most 120 lines and 5 props.
-- **Process:** the plan in `openspec/changes/agency-reporting-dashboard/` outranks habit. Design Decision 17 currently records the UI kit and "a dark theme following the mockup", so a change of visual direction updates that decision first, then the code.
+- **Process:** the plan in `openspec/changes/agency-reporting-dashboard/` outranks habit. Design Decision 17 records the UI kit and the restyle (task group 9): the look changes, the wording and behaviour don't, apart from two links it names. A change of visual direction updates that decision first, then the code.
 - **Deferred** (not built, not to be implied): brand-view extras (campaign breakdown, agency notes, top-up history), per-brand settings, live data from Meta or the store, top-up requests, and alerts by email or Slack.
 
 ## Brand Commitments
