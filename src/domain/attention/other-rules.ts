@@ -1,6 +1,7 @@
 import { formatDayMonth } from "../calendar";
 import { formatDollarRatio, formatDollars } from "../money";
-import { CAMPAIGN_REVIEW_COST_RATIO, MIN_REVENUE_PER_DOLLAR } from "./thresholds";
+import { formatDataIssueCount } from "../wording";
+import { isCampaignForReview } from "./campaign-review";
 import type { AttentionRule } from "./types";
 
 const CAMPAIGN_RULE_ID = "costly-campaign";
@@ -16,12 +17,7 @@ export const campaignRule: AttentionRule = {
   evaluate: (context) =>
     context.situations.flatMap(({ brand, campaigns }) =>
       (campaigns ?? [])
-        .filter(
-          (result) =>
-            (result.costPerNewCustomerCents !== null &&
-              result.costPerNewCustomerCents > brand.targetCostPerNewCustomerCents * CAMPAIGN_REVIEW_COST_RATIO) ||
-            (result.revenuePerDollar !== null && result.revenuePerDollar < MIN_REVENUE_PER_DOLLAR),
-        )
+        .filter((result) => isCampaignForReview(result, brand.targetCostPerNewCustomerCents))
         .map((result) => ({
           ruleId: CAMPAIGN_RULE_ID,
           level: "review" as const,
@@ -69,7 +65,7 @@ export const dataIssuesRule: AttentionRule = {
             ruleId: DATA_ISSUES_RULE_ID,
             level: "data",
             brandSlug: null,
-            title: `${dataIssueCount} data issues found and fixed`,
+            title: formatDataIssueCount(dataIssueCount),
             reason: "Each source error in the workbook was fixed and logged, with its evidence.",
             suggestion: "Review the data-issues log.",
             brandNote: null,

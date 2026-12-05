@@ -6,6 +6,11 @@ export function toCents(dollars: number): number {
   return Math.round(dollars * CENTS_PER_DOLLAR);
 }
 
+// Dollars to the cent, for a chart's scale; display text uses the formatters below.
+export function toDollars(cents: number): number {
+  return Math.round(cents) / CENTS_PER_DOLLAR;
+}
+
 // Two amounts of money are equal when they are within a cent.
 export function isSameAmount(firstCents: number, secondCents: number): boolean {
   return Math.abs(firstCents - secondCents) <= 1;

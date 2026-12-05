@@ -24,6 +24,11 @@ export function isPeriodId(value: string): value is PeriodId {
   return PERIOD_IDS.some((id) => id === value);
 }
 
+// The period a URL asks for: the default when it names none of the four.
+export function periodFromUrl(value: string | string[] | undefined): PeriodId {
+  return typeof value === "string" && isPeriodId(value) ? value : DEFAULT_PERIOD;
+}
+
 // The weeks a period covers: the current week, the week before it, the last
 // four weeks, or every week.
 export function weeksInPeriod<W extends PeriodWeek>(weeks: readonly W[], period: PeriodId): W[] {

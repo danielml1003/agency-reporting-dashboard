@@ -1,7 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadWorkbookData, type WorkbookData } from "@/test/workbook-data";
 import { costTrend, profitPerWeekCents, spendPerWeek, weeksCostPerNewCustomerCents } from "./metrics";
-import { DEFAULT_PERIOD, previousPeriodWeeks, weeksInPeriod, type PeriodId } from "./periods";
+import { lastDayWithData } from "./data-end";
+import { DEFAULT_PERIOD, periodFromUrl, previousPeriodWeeks, weeksInPeriod, type PeriodId } from "./periods";
 
 // Ratios are rounded only for display, as the views will.
 function dollars(cents: number | null): string | null {
@@ -33,6 +34,19 @@ describe("cost per new customer over a period", () => {
     expect(numbers("since-start")).toEqual([37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]);
     expect(previousPeriodWeeks(weeks, "last-4-weeks").map((week) => week.weekNumber)).toEqual([42, 43, 44, 45]);
     expect(previousPeriodWeeks(weeks, "since-start")).toEqual([]);
+  });
+
+  it("the period switch defaults to Last 4 weeks when the URL names no known period", () => {
+    expect(periodFromUrl(undefined)).toBe("last-4-weeks");
+    expect(periodFromUrl("since-start")).toBe("since-start");
+    expect(periodFromUrl("last-year")).toBe("last-4-weeks");
+    expect(periodFromUrl(["since-start", "last-week"])).toBe("last-4-weeks");
+  });
+
+  it("the data ends Wednesday 2 Dec, the last day week 49 covers", () => {
+    expect(lastDayWithData(workbook.data.brands.flatMap((brand) => brand.weeks))).toBe("2026-12-02");
+    expect(lastDayWithData(workbook.data.brands.flatMap((brand) => brand.weeks))).toBe(workbook.data.dataEndDate);
+    expect(() => lastDayWithData([])).toThrow("no weeks");
   });
 
   it("Nordwell, last 4 weeks: $31.86", () => {

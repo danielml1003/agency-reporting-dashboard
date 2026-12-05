@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadWorkbookData, type WorkbookData } from "@/test/workbook-data";
 import { buildAttentionList } from "./attention-list";
+import { highestLevel } from "./status";
 import type { AttentionBrand, AttentionInput, AttentionItem } from "./types";
 
 describe("buildAttentionList", () => {
@@ -104,6 +105,11 @@ describe("buildAttentionList", () => {
     const opportunity = item("room-to-grow", "nordwell");
     expect(opportunity.reason).toBe("$31.86 per new customer against a $45.00 target (under 80%), with about 24 days of budget left.");
     expect(opportunity.suggestion).toBe("Ask the brand about a bigger budget.");
+  });
+
+  it("Badges on 3 Dec: each brand's highest level is Peak critical, Lumera urgent and Nordwell review", () => {
+    expect(["peak", "lumera", "nordwell"].map((slug) => highestLevel(list, slug))).toEqual(["critical", "urgent", "review"]);
+    expect(highestLevel(list.filter((candidate) => candidate.brandSlug !== "nordwell"), "nordwell")).toBeNull();
   });
 
   it("Switching the period does not change the list: the rules read Last 4 weeks, not Last week", () => {
