@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { addDays, daysFrom, formatFullDate, formatWeekdayDayMonth } from "./calendar";
 import { differingMeasures, measuresGap, sumMeasures } from "./measures";
 import { expectedBalanceCents, ledgerGapCents } from "./ledger";
-import { formatDollars, isSameAmount, toCents } from "./money";
+import { formatDollarRatio, formatDollars, formatWholeDollars, isSameAmount, toCents } from "./money";
 import type { Measures } from "./report-data";
 
 describe("money", () => {
@@ -62,5 +62,13 @@ describe("ledger", () => {
     const week = { topUpCents: 0, spendCents: 611_714, feeCents: 91_757, balanceCents: 3_274_603 };
     expect(expectedBalanceCents(3_978_074, week)).toBe(3_274_603);
     expect(ledgerGapCents(3_978_074, week)).toBe(0);
+  });
+});
+
+describe("display formats", () => {
+  it("rounds to whole dollars and formats a ratio per $1", () => {
+    expect(formatWholeDollars(680_208)).toBe("$6,802");
+    expect(formatWholeDollars(-447_700)).toBe("-$4,477");
+    expect(formatDollarRatio(0.6912)).toBe("$0.69");
   });
 });
