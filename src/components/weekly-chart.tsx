@@ -27,8 +27,11 @@ export function WeeklyChart({ chart }: { chart: WeeklyChartView }) {
             <XAxis dataKey="weekLabel" tickLine={false} stroke="currentColor" fontSize={12} />
             <YAxis tickFormatter={formatTick} stroke="currentColor" fontSize={12} width={48} />
             <Tooltip content={ChartTooltip} cursor={{ fillOpacity: 0.08 }} />
+            {/* The axis fits the bars by default and drops a target above them,
+                so the domain grows to keep the target in view (Decision 17). */}
             <ReferenceLine
               y={chart.targetDollars}
+              ifOverflow="extendDomain"
               stroke={TARGET_COLOR}
               strokeDasharray="6 4"
               label={{ value: chart.targetText, position: "right", fill: TARGET_COLOR, fontSize: 12 }}

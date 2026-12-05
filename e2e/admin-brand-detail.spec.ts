@@ -55,6 +55,13 @@ test.describe("admin brand detail", () => {
     await expect(page.getByRole("figure")).toContainText("* Week of 30 Nov: 3 days so far.");
   });
 
+  test("The chart is against target: Nordwell's $45 target line shows when every week of the last 4 is under it", async ({
+    page,
+  }) => {
+    await page.goto("/admin/brands/nordwell");
+    await expect(page.getByRole("figure")).toContainText("Target $45.00");
+  });
+
   test("the card's Details link opens the brand detail on the same period", async ({ page }) => {
     await page.goto("/admin?period=since-start");
     await page.getByRole("region", { name: "Nordwell", exact: true }).getByRole("link", { name: "Details" }).click();
