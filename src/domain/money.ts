@@ -11,6 +11,18 @@ export function isSameAmount(firstCents: number, secondCents: number): boolean {
   return Math.abs(firstCents - secondCents) <= 1;
 }
 
+// "$0.69": an amount per $1, such as revenue per $1 of spend, for display only.
+export function formatDollarRatio(dollarsPerDollar: number): string {
+  return formatDollars(dollarsPerDollar * CENTS_PER_DOLLAR);
+}
+
+// "$6,802", "-$4,477": to the nearest dollar, for display only.
+export function formatWholeDollars(cents: number): string {
+  const dollars = Math.round(Math.abs(cents) / CENTS_PER_DOLLAR);
+  const text = dollars.toLocaleString("en-US", { maximumFractionDigits: 0 });
+  return cents < 0 && dollars > 0 ? `-$${text}` : `$${text}`;
+}
+
 // "$15,003.25", "-$4,477.00". A ratio in cents is rounded here, for display only.
 export function formatDollars(cents: number): string {
   const dollars = Math.abs(Math.round(cents)) / CENTS_PER_DOLLAR;

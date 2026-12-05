@@ -1,20 +1,12 @@
 import { formatDollars } from "@/domain/money";
 import type { ReportedField } from "@/domain/report-data";
+import { joinWithAnd } from "@/domain/wording";
 
-// "week 45", "weeks 39 and 41", "weeks 37, 38 and 39"
-export function formatWeeks(weekNumbers: readonly number[]): string {
-  if (weekNumbers.length === 1) return `week ${weekNumbers[0]}`;
-  return `weeks ${joinWithAnd(weekNumbers.map(String))}`;
-}
+export { formatWeeks, joinWithAnd } from "@/domain/wording";
 
 // "twice", "3 times"
 export function formatTimes(count: number): string {
   return count === 2 ? "twice" : `${count} times`;
-}
-
-export function joinWithAnd(items: readonly string[]): string {
-  if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 }
 
 const FIELD_LABELS: Record<ReportedField, string> = {

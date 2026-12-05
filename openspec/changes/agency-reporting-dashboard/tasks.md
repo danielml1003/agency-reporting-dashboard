@@ -50,7 +50,7 @@ Work on one feature branch per group, cut from `staging`. Commit after each task
 - [x] 5.3 Write profit per week over weeks 45 to 48, spend per week with change since start, and the trend against the previous period; verify with Vitest profit of $556, $179 and $639, no profit figure using week 49, Peak at $6,802 a week up 130%, and Peak's trend up
 - [x] 5.4 Write the untracked-week estimate and the second figure; verify with Vitest a ratio of about 0.677, about 93 new customers and about $49 for Lumera week 45, and $52.72 since start with the estimate
 - [x] 5.5 Write campaign results over the selected period, limited to daily data and leaving out untracked days; verify with Vitest Nordwell "Prospecting | Video" at about $86 and $0.69 per $1 over weeks 46 to 49, and Lumera "Prospecting | Broad" at about $56.66, not $69.67, over all daily data
-- [ ] 5.6 Write the attention rules, suggestions and ranking; verify with Vitest that the 3 Dec list is exactly the seven items from the spec in order, that it is the same whatever period is passed, that Lumera gets no cost item, that a brand on credit gets no urgent item, and that the Peak cost item suggests about $3,500 a week with the management note beside it
+- [x] 5.6 Write the attention rules, suggestions and ranking; verify with Vitest that the 3 Dec list is exactly the seven items from the spec in order, that it is the same whatever period is passed, that Lumera gets no cost item, that a brand on credit gets no urgent item, and that the Peak cost item suggests about $3,500 a week with the management note beside it
 
 ## 6. Admin overview
 
