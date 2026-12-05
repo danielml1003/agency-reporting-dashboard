@@ -1,6 +1,6 @@
 import { formatDayMonth } from "../calendar";
 import { formatDollarRatio, formatDollars } from "../money";
-import { CAMPAIGN_REVIEW_COST_RATIO, MIN_REVENUE_PER_DOLLAR } from "./thresholds";
+import { isCampaignForReview } from "./campaign-review";
 import type { AttentionRule } from "./types";
 
 const CAMPAIGN_RULE_ID = "costly-campaign";
@@ -16,12 +16,7 @@ export const campaignRule: AttentionRule = {
   evaluate: (context) =>
     context.situations.flatMap(({ brand, campaigns }) =>
       (campaigns ?? [])
-        .filter(
-          (result) =>
-            (result.costPerNewCustomerCents !== null &&
-              result.costPerNewCustomerCents > brand.targetCostPerNewCustomerCents * CAMPAIGN_REVIEW_COST_RATIO) ||
-            (result.revenuePerDollar !== null && result.revenuePerDollar < MIN_REVENUE_PER_DOLLAR),
-        )
+        .filter((result) => isCampaignForReview(result, brand.targetCostPerNewCustomerCents))
         .map((result) => ({
           ruleId: CAMPAIGN_RULE_ID,
           level: "review" as const,

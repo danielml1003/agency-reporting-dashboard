@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CampaignBreakdown } from "@/components/campaign-breakdown";
 import { FigureList } from "@/components/figure-list";
 import { LevelBadge } from "@/components/level-badge";
 import { PeriodSwitch } from "@/components/period-switch";
@@ -54,6 +55,7 @@ export default async function AdminBrandPage({ params, searchParams }: PageProps
         <WeeklyChart chart={detail.chart} />
         <WeeklyTable table={detail.table} />
       </section>
+      <CampaignBreakdown breakdown={detail.campaigns} />
     </main>
   );
 }

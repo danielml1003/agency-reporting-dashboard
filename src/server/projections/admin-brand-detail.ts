@@ -8,11 +8,13 @@ import { getDatabase } from "@/server/db/client";
 import { loadStoredReport, type StoredReport } from "@/server/db/stored-report";
 import { buildAdminOverview } from "./admin-overview";
 import type { AdminBrandCard } from "./brand-card";
+import { buildCampaignBreakdown, type CampaignBreakdownView } from "./campaign-breakdown";
 import type { PeriodChoice } from "./period-choice";
 import { INTERNAL_COLUMNS, REPORT_COLUMNS } from "./weekly-columns";
 import { buildWeeklyChart, type WeeklyChartView } from "./weekly-chart";
 import { buildWeeklyTable, type WeeklyTableView } from "./weekly-table";
 
+export type { CampaignBreakdownView, CampaignRowView } from "./campaign-breakdown";
 export type { WeeklyChartView, ChartPoint } from "./weekly-chart";
 export type { TableCell, TableColumn, WeeklyTableView, WeekRow } from "./weekly-table";
 
@@ -27,6 +29,7 @@ export type AdminBrandDetail = {
   overviewHref: string;
   periods: PeriodChoice;
   chart: WeeklyChartView;
+  campaigns: CampaignBreakdownView;
   table: WeeklyTableView;
 };
 
@@ -52,6 +55,7 @@ export function buildAdminBrandDetail(
     overviewHref: `/admin?period=${period}`,
     periods: overview.periods,
     chart: buildWeeklyChart({ periodWeeks, allWeeks: brand.weeks, targetCents: brand.targetCostPerNewCustomerCents }),
+    campaigns: buildCampaignBreakdown(brand, period),
     table: buildWeeklyTable({
       weeks: periodWeeks,
       notes: weekNotes(report.issues, slug),

@@ -65,6 +65,36 @@ test.describe("admin brand detail", () => {
     );
   });
 
+  test("Nordwell's campaigns: each shows its figures, and Prospecting | Video is marked for review", async ({ page }) => {
+    await page.goto("/admin/brands/nordwell");
+    const campaigns = page.getByRole("region", { name: "Campaigns · Last 4 weeks" });
+    await expect(campaigns.getByRole("columnheader")).toHaveText([
+      "Campaign",
+      "Spend",
+      "New customers",
+      "Cost per new customer",
+      "Revenue per $1",
+    ]);
+    const video = campaigns.locator('tr[data-campaign="Prospecting | Video"]');
+    await expect(video).toContainText("Review");
+    await expect(video).toContainText("$86.49");
+    await expect(video).toContainText("$0.69");
+    await expect(campaigns.locator('tr[data-campaign="Prospecting | UGC"]')).not.toContainText("Review");
+    await expect(campaigns.locator("[data-slot=badge]")).toHaveCount(1);
+  });
+
+  test("Peak has no breakdown: it says no daily data was provided for Peak", async ({ page }) => {
+    await page.goto("/admin/brands/peak");
+    const campaigns = page.getByRole("region", { name: "Campaigns · Last 4 weeks" });
+    await expect(campaigns).toContainText("No daily data was provided for Peak & Pine Coffee");
+    await expect(campaigns.getByRole("table")).toHaveCount(0);
+  });
+
+  test("Since start for campaigns: the breakdown says daily data starts 26 Oct", async ({ page }) => {
+    await page.goto("/admin/brands/nordwell?period=since-start");
+    await expect(page.getByRole("region", { name: "Campaigns · Since start" })).toContainText("daily data starts 26 Oct");
+  });
+
   test("an unknown brand is not found", async ({ page }) => {
     const response = await page.goto("/admin/brands/nobody");
     expect(response?.status()).toBe(404);
