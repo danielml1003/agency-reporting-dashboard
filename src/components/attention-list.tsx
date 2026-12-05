@@ -8,14 +8,14 @@ import { attentionHref } from "./attention-href";
 // laid out as a table of level, item and suggestion (task 9.1 direction).
 export function AttentionList({ items, period }: { items: AttentionItem[]; period: PeriodId }) {
   return (
-    <section aria-labelledby="attention-heading" className="overflow-hidden rounded-lg border bg-card shadow-xs">
+    <section aria-labelledby="attention-heading" className="@container overflow-hidden rounded-lg border bg-card shadow-xs">
       <h2 id="attention-heading" className="border-b px-5 py-3.5 text-section">
         Needs attention today
       </h2>
       <div aria-hidden className={`${ATTENTION_COLUMNS} border-b py-2 text-label font-medium text-muted-foreground`}>
         <span>Level</span>
         <span>Item</span>
-        <span>Suggested</span>
+        <span className="hidden @3xl:block">Suggested</span>
       </div>
       <ol className="divide-y">
         {items.map((item) => (

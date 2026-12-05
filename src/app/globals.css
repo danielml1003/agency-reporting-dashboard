@@ -29,7 +29,9 @@
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-field-border: var(--field-border);
   --color-ring: var(--ring);
+  --color-subtle-foreground: var(--subtle-foreground);
 
   /* The five attention levels, on admin pages only. */
   --color-critical: var(--critical);
@@ -106,7 +108,13 @@
   --destructive: #dc2626;
   --border: #e2e8f0;
   --input: #cbd5e1;
+  /* A text field's edge is all that marks it out on a white card, so it keeps
+     3:1 on white (3.16:1); control borders with a label inside stay --input. */
+  --field-border: #8492a6;
   --ring: #2563eb;
+  /* Secondary text a step darker than muted-foreground (7.6:1 on white): notes,
+     old figures, neutral marks. Its own token, so the Data level can change alone. */
+  --subtle-foreground: #475569;
   --radius: 0.5rem;
 
   --critical: #b91c1c;
@@ -128,8 +136,10 @@
 
   --selection: #dbeafe;
 
-  --chart-bar: #3b82f6;
-  --chart-bar-partial: #93c5fd;
+  /* A soft blue, lighter than blue-500 but still 3.1:1 on white so a bar's
+     edge reads; the partial week is lighter again, outlined in the bar blue. */
+  --chart-bar: #5291f7;
+  --chart-bar-partial: #bfdbfe;
   --chart-target: #0f172a;
   /* Slate-500, not the direction's slate-400, so the dashed outline keeps 3:1. */
   --chart-estimate: #64748b;
@@ -160,10 +170,12 @@
     text-underline-offset: 3px;
   }
   /* No lone word on the last line of running text (a figure's details and a
-     data issue's fields are dd), and headings broken evenly. */
+     data issue's fields are dd, the sign-in description is a card description),
+     and headings broken evenly. */
   p,
   dd,
-  figcaption {
+  figcaption,
+  [data-slot="card-description"] {
     text-wrap: pretty;
   }
   h1,
@@ -171,7 +183,8 @@
   h3 {
     text-wrap: balance;
   }
-  /* Links and other plain controls get the same ring as the shadcn ones. */
+  /* One focus treatment everywhere: links and plain controls get the same 2px
+     solid outline as the shadcn controls, about 5:1 on white (task 9.6). */
   :where(a, button, [tabindex]):focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;

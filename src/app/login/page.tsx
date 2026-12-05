@@ -11,7 +11,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle>
-            <h1 className="text-xl font-semibold">Sign in</h1>
+            <h1 className="text-title">Sign in</h1>
           </CardTitle>
           <CardDescription>Use the account name and password you were given.</CardDescription>
         </CardHeader>

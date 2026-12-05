@@ -397,6 +397,8 @@ The restyle changes how things look, never what they say. Every figure, label, m
 
 Two links come with the restyle, adding no new wording. Each needs-attention item opens its brand's detail on the selected period, and the data item opens the data-issues page. An admin reading a brand's report gets the "← Admin overview" link the detail page already has; a brand account never sees it.
 
+The 9.6 review adds one approved change to what the overview shows: where a brand's items sit together, its note shows once, beside the last of them (attention-alerts spec).
+
 *Alternatives considered:*
 
 - **Tremor.** Fastest to a dashboard look, but custom marks fight its presets.
@@ -414,7 +416,7 @@ Two links come with the restyle, adding no new wording. Each needs-attention ite
 - **Partial-week artefacts** (Lumera profit −$226.96, Nordwell −$21.14 in week 49) → profit uses full weeks only; week 49 is always labelled partial.
 - **Lumera sits just under target** ($52.86 vs $55; last full week $56.05) and gets no flag → its chart against target makes the closeness visible.
 - **This stack is bigger than the brief's 3-4 hour core** (estimated 8-10 hours with AI help) → build in this order: first an empty app deployed through the full pipeline with login working, then the data, then the screens. There is always a working link to submit.
-- **The restyle changes what a figure says** → it touches presentation and the two links only: projections, wording and the existing tests stay as they are. Every existing end-to-end test passes unchanged, new tests cover the links, and screenshots of both views are checked at desktop size.
+- **The restyle changes what a figure says** → it touches presentation, the two links and the one approved note rule only: projections, wording and the existing tests stay as they are. Every existing end-to-end test passes with its expected values unchanged, new tests cover the links, and screenshots of both views are checked at desktop size.
 - **Neon pauses an idle free-tier database,** so the first request after a pause is slower → acceptable; open the app shortly before recording and before sending the link.
 - **A cached page is shown to the wrong user** → pages that read the session are rendered per request, and an end-to-end test signs in as two brands in a row.
 - **Secrets leak** → secrets live only in GitHub and Vercel; passwords are stored as hashes; the seed reads passwords from the environment.

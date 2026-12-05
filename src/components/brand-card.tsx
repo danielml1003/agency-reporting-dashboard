@@ -19,7 +19,7 @@ export function BrandCard({ card }: { card: AdminBrandCard }) {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <FigureList figures={card.figures} />
+        <FigureList figures={card.figures} className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4" />
       </CardContent>
       <CardFooter className="flex justify-between gap-3 border-t py-3">
         <Link href={card.detailHref} className="text-sm font-medium text-primary underline-offset-4 hover:underline">

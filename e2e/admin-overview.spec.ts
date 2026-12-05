@@ -19,6 +19,15 @@ test.describe("admin overview", () => {
     await expect(items.nth(1)).toContainText("Peak & Pine Coffee: cost per new customer $61.35 against a $40.00 target");
   });
 
+  test("Peak's suggestion conflicts with the management note: the note shows once, beside the cost suggestion", async ({
+    page,
+  }) => {
+    // Counted, never read: a failure must not print the internal note (CI logs are public).
+    const items = page.getByRole("region", { name: "Needs attention today" }).getByRole("listitem");
+    await expect(items.nth(0).getByText("Internal note:")).toHaveCount(0);
+    await expect(items.nth(1).getByText("Internal note:")).toHaveCount(1);
+  });
+
   test("A period switch: Last 4 weeks by default, and the choice is kept in the URL", async ({ page }) => {
     const periods = page.getByRole("radiogroup", { name: "Period" });
     await expect(periods.getByRole("radio")).toHaveText(["This week so far", "Last week", "Last 4 weeks", "Since start"]);

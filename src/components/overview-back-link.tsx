@@ -4,7 +4,7 @@ import Link from "next/link";
 // reads it (Decision 17). The href keeps the period being read.
 export function OverviewBackLink({ href }: { href: string }) {
   return (
-    <Link href={href} className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+    <Link href={href} className="self-start text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
       ← Admin overview
     </Link>
   );

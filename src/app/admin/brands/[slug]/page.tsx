@@ -13,6 +13,8 @@ import { AdminRail } from "../../admin-rail";
 
 // The admin's view of one brand: every weekly column, internal ones included.
 // No page-level metadata, as on the overview: it would name the brand on a 403.
+// The campaigns come before the weekly table, so a flagged campaign is in reach
+// (task 9.6 critique), and all of it sits under the period switch that drives it.
 export default async function AdminBrandPage({ params, searchParams }: PageProps<"/admin/brands/[slug]">) {
   requireAdmin(await readSession());
   const detail = await loadAdminBrandDetail((await params).slug, periodFromUrl((await searchParams).period));
@@ -26,7 +28,7 @@ export default async function AdminBrandPage({ params, searchParams }: PageProps
           <h2 id="note-heading" className="text-sm font-semibold">
             Brands-tab note (internal)
           </h2>
-          <p className="text-sm text-data">{detail.internalNotes}</p>
+          <p className="text-sm text-subtle-foreground">{detail.internalNotes}</p>
         </section>
         <section aria-labelledby="weeks-heading" className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -39,9 +41,9 @@ export default async function AdminBrandPage({ params, searchParams }: PageProps
             <FigureList figures={detail.card.figures} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" />
           </div>
           <WeeklyChart chart={detail.chart} />
-          <WeeklyTable table={detail.table} />
+          <CampaignBreakdown breakdown={detail.campaigns} />
+          <WeeklyTable table={detail.table} labelledBy="weeks-heading" />
         </section>
-        <CampaignBreakdown breakdown={detail.campaigns} />
       </main>
     </div>
   );

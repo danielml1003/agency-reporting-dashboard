@@ -6,7 +6,7 @@ import type { WeekRow } from "@/server/projections/admin-brand-detail";
 const MARK_STYLES: Partial<Record<string, string>> = {
   Corrected: "border-corrected/20 bg-corrected-soft text-corrected",
 };
-const NEUTRAL_MARK = "border-border text-data";
+const NEUTRAL_MARK = "border-border text-subtle-foreground";
 
 // The week and its marks: "Corrected", "Not tracked", "3 days so far".
 export function WeekLabel({ row }: { row: Pick<WeekRow, "weekLabel" | "marks"> }) {

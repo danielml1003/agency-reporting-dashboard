@@ -11,6 +11,7 @@ export function DashedBar({ x = 0, y = 0, width = 0, height = 0 }: BarShape) {
     <g>
       <rect
         className="estimate-bar"
+        role="img"
         aria-label="Estimate"
         x={x}
         y={y}

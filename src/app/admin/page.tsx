@@ -29,7 +29,9 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
             </h2>
             <PeriodSwitch choice={overview.periods} />
           </div>
-          <div className="grid gap-4 lg:grid-cols-3">
+          {/* One brand per row, its figures in four columns, so each label sits
+              on one line and the same figure lines up across brands. */}
+          <div className="flex flex-col gap-4">
             {overview.cards.map((card) => (
               <BrandCard key={card.slug} card={card} />
             ))}
